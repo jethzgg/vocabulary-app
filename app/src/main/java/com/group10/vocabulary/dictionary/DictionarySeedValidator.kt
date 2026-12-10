@@ -10,11 +10,30 @@ import com.google.gson.Strictness
 
 private const val SCHEMA_VERSION = 1L
 private const val MIN_TOPICS = 5
-private const val FIRST_DEMO_ID = 1001L
 private const val MIN_DEMO_DISTRACTORS = 3
 private val BUNDLED_WORD_COUNT = 60..80
 private val strictJson = GsonBuilder().setStrictness(Strictness.STRICT).create()
-private val demoHeadwords = listOf("itinerary", "boarding pass", "luggage", "accommodation", "passport")
+private data class DemoWord(
+    val id: Long,
+    val headword: String,
+    val ipa: String,
+    val primaryGloss: String,
+    val requiredExample: String? = null,
+)
+
+private val demoWords = listOf(
+    DemoWord(
+        id = 1001L,
+        headword = "itinerary",
+        ipa = "/aɪˈtɪn.ər.ər.i/",
+        primaryGloss = "lịch trình chuyến đi",
+        requiredExample = "We checked our travel itinerary before leaving for the airport.",
+    ),
+    DemoWord(1002L, "boarding pass", "/ˈbɔː.dɪŋ pɑːs/", "thẻ lên máy bay"),
+    DemoWord(1003L, "luggage", "/ˈlʌɡ.ɪdʒ/", "hành lý"),
+    DemoWord(1004L, "accommodation", "/əˌkɒm.əˈdeɪ.ʃən/", "chỗ ở"),
+    DemoWord(1005L, "passport", "/ˈpɑːs.pɔːt/", "hộ chiếu"),
+)
 
 class DictionarySeedValidator {
     fun validate(json: String, requireBundledCatalog: Boolean = true): SeedCatalog {
@@ -64,6 +83,7 @@ class DictionarySeedValidator {
 
     private fun checkDemoWords(catalog: SeedCatalog) {
         val words = catalog.words.associateBy { it.id }
+        require(catalog.topics.any { it.name == "Exam Vocabulary" }) { "Missing Exam Vocabulary topic" }
         val travel = requireNotNull(catalog.topics.find { it.name == "Travel" }) { "Missing Travel topic" }
         val education = requireNotNull(catalog.topics.find { it.name == "Education" }) { "Missing Education topic" }
         require(catalog.words.any { word ->
@@ -72,21 +92,31 @@ class DictionarySeedValidator {
         }) { "Missing word with separate Travel and Education senses" }
 
         val primaryGlosses = catalog.words.associate { word ->
-            word.id to DictionaryTextNormalizer.vietnamese(word.meanings.single { it.primary }.glossVi)
+            word.id to quizOptionKey(word.meanings.single { it.primary }.glossVi)
         }
-        demoHeadwords.forEachIndexed { index, headword ->
-            val word = requireNotNull(words[FIRST_DEMO_ID + index]) { "Missing fixed demo ID" }
-            checkDemoWord(word, headword, travel.id, primaryGlosses)
+        for (fixture in demoWords) {
+            val word = requireNotNull(words[fixture.id]) { "Missing fixed demo ID" }
+            checkDemoMetadata(word, fixture, travel.id)
+            checkDemoDistractors(word, primaryGlosses)
         }
     }
 
-    private fun checkDemoWord(word: SeedWord, headword: String, travelId: Long, primaryGlosses: Map<Long, String>) {
-        require(DictionaryTextNormalizer.english(word.headword) == headword) { "Incorrect fixed demo word" }
-        require(travelId in word.meanings.single { it.primary }.topicIds) { "Demo word must be tagged Travel" }
+    private fun checkDemoMetadata(word: SeedWord, fixture: DemoWord, travelId: Long) {
+        val primary = word.meanings.single { it.primary }
+        require(DictionaryTextNormalizer.english(word.headword) == fixture.headword) { "Incorrect fixed demo word" }
+        require(word.ipa == fixture.ipa) { "Incorrect IPA for fixed demo word" }
+        require(primary.glossVi == fixture.primaryGloss) { "Incorrect primary gloss for fixed demo word" }
+        require(travelId in primary.topicIds) { "Demo word must be tagged Travel" }
+        fixture.requiredExample?.let { expected ->
+            require(primary.examples.any { it.sentenceEn == expected }) { "Missing required demo example" }
+        }
+    }
+
+    private fun checkDemoDistractors(word: SeedWord, primaryGlosses: Map<Long, String>) {
         val blocked = word.meanings.flatMap { listOf(it.glossVi) + it.equivalentGlossesVi }
-            .mapTo(mutableSetOf(), DictionaryTextNormalizer::vietnamese)
+            .mapTo(mutableSetOf(), ::quizOptionKey)
         val distractors = primaryGlosses.asSequence()
-            .filter { (id, gloss) -> id != word.id && gloss !in blocked }
+            .filter { (id, gloss) -> id != word.id && gloss.isNotEmpty() && gloss !in blocked }
             .map { it.value }
             .distinct()
             .count()

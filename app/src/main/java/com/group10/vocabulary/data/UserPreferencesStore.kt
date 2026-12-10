@@ -1,6 +1,8 @@
 package com.group10.vocabulary.data
 
 import android.content.Context
+import androidx.datastore.core.DataStore
+import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
@@ -15,8 +17,8 @@ private val Context.vocabularyPreferences by preferencesDataStore(name = "vocabu
 private val SEARCH_DIRECTION = stringPreferencesKey("dictionary_search_direction")
 private val DEMO_DAY_OFFSET = intPreferencesKey("demo_day_offset")
 
-class UserPreferencesStore(context: Context) {
-    private val preferences = context.applicationContext.vocabularyPreferences
+class UserPreferencesStore internal constructor(private val preferences: DataStore<Preferences>) {
+    constructor(context: Context) : this(context.applicationContext.vocabularyPreferences)
 
     val searchDirection: Flow<SearchDirection> = preferences.data.map { values ->
         SearchDirection.entries.find { it.name == values[SEARCH_DIRECTION] } ?: SearchDirection.EN_TO_VI

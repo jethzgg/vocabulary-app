@@ -1,5 +1,9 @@
 package com.group10.vocabulary.dictionary
 
+import com.google.gson.JsonArray
+import com.google.gson.JsonObject
+import com.google.gson.JsonParser
+import java.io.File
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Test
@@ -73,6 +77,63 @@ class DictionarySeedValidatorTest {
             validator.validate(validFixture)
         }
     }
+
+    @Test
+    fun productionSeedRejectsMissingExamVocabularyAndChangedDemoMetadata() {
+        assertInvalidBundled { root ->
+            root.getAsJsonArray("topics").first { it.asJsonObject["name"].asString == "Exam Vocabulary" }
+                .asJsonObject.addProperty("name", "Other topic")
+        }
+        for (index in 0..4) {
+            assertInvalidBundled { root -> demoWord(root, index).addProperty("ipa", "/changed/") }
+            assertInvalidBundled { root -> primary(demoWord(root, index)).addProperty("glossVi", "nghĩa đã đổi") }
+        }
+        assertInvalidBundled { root ->
+            primary(demoWord(root, 0)).getAsJsonArray("examples")[0].asJsonObject
+                .addProperty("sentenceEn", "We changed the example.")
+        }
+    }
+
+    @Test
+    fun punctuationVariantsDoNotCountAsThreeDemoDistractors() {
+        val catalog = bundledWithItineraryOptions("bàn", "bàn!", "bàn?")
+        assertThrows(IllegalArgumentException::class.java) { validator.validate(catalog) }
+    }
+
+    @Test
+    fun distinctAccentedOptionsCountSeparatelyAsDemoDistractors() {
+        val catalog = bundledWithItineraryOptions("tá", "tà", "tạ")
+        assertEquals(60, validator.validate(catalog).words.size)
+    }
+
+    private fun assertInvalidBundled(change: (JsonObject) -> Unit) {
+        val seed = bundled()
+        change(seed)
+        assertThrows(IllegalArgumentException::class.java) { validator.validate(seed.toString()) }
+    }
+
+    private fun bundledWithItineraryOptions(vararg glosses: String): String {
+        val seed = bundled()
+        val words = seed.getAsJsonArray("words").map { it.asJsonObject }
+        val itinerary = primary(demoWord(seed, 0))
+        val answer = itinerary["glossVi"].asString
+        val excluded = JsonArray()
+        (1..4).forEach { excluded.add(primary(demoWord(seed, it))["glossVi"].asString) }
+        itinerary.add("equivalentGlossesVi", excluded)
+        words.filterNot { it["id"].asLong in 1001L..1005L }.forEachIndexed { index, word ->
+            primary(word).addProperty("glossVi", glosses.getOrElse(index) { answer })
+        }
+        return seed.toString()
+    }
+
+    private fun bundled(): JsonObject =
+        File("src/main/assets/dictionary_seed.json").reader().use { JsonParser.parseReader(it).asJsonObject }
+
+    private fun demoWord(root: JsonObject, index: Int): JsonObject =
+        root.getAsJsonArray("words").map { it.asJsonObject }.single { it["id"].asLong == 1001L + index }
+
+    private fun primary(word: JsonObject): JsonObject =
+        word.getAsJsonArray("meanings").map { it.asJsonObject }.single { it["primary"].asBoolean }
 
     private fun rejects(json: String) {
         assertThrows(IllegalArgumentException::class.java) {

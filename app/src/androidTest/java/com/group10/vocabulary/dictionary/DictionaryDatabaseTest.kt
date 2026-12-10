@@ -85,6 +85,31 @@ class DictionaryDatabaseTest {
     }
 
     @Test
+    fun searchOrdersExactPrefixAndSubstringMatchesBeforeBreakingTiesByHeadword() = runBlocking {
+        val entries = listOf(
+            "bookmark" to "đánh dấu mốc",
+            "marker" to "mốc",
+            "mark" to "dấu mốc",
+            "market" to "mốc",
+            "a mark" to "mốc tham chiếu",
+        )
+        val dao = database.dictionaryDao()
+        dao.insertWords(entries.mapIndexed { index, (word, _) ->
+            WordEntity(index.toLong() + 1, word, word, "/test/")
+        })
+        dao.insertMeanings(entries.mapIndexed { index, (_, gloss) ->
+            val id = index.toLong() + 1
+            MeaningEntity(id, id, "noun", gloss, DictionaryTextNormalizer.vietnamese(gloss), true, "[]")
+        })
+
+        val english = repository.search("mark", SearchDirection.EN_TO_VI, null).first()
+        val vietnamese = repository.search("mốc", SearchDirection.VI_TO_EN, null).first()
+
+        assertEquals(listOf("mark", "marker", "market", "a mark", "bookmark"), english.map { it.headword })
+        assertEquals(listOf("marker", "market", "a mark", "bookmark", "mark"), vietnamese.map { it.headword })
+    }
+
+    @Test
     fun aNonBlankQueryThatNormalizesToEmptyDoesNotBrowseTheCatalog() = runBlocking {
         seed()
         val results = repository.search("\u0301", SearchDirection.VI_TO_EN, null).first()

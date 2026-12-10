@@ -30,6 +30,12 @@ sealed interface DictionarySearchState {
     ) : DictionarySearchState
 }
 
+sealed interface DictionaryWordOpen {
+    data object Idle : DictionaryWordOpen
+    data object Saving : DictionaryWordOpen
+    data class Ready(val wordId: Long, val highlights: List<Long>) : DictionaryWordOpen
+}
+
 sealed interface WordDetailState {
     data object Loading : WordDetailState
     data object Unavailable : WordDetailState
@@ -49,14 +55,17 @@ class DictionaryViewModel(
     private val currentTopicId = MutableStateFlow<Long?>(null)
     private val actionMessage = MutableStateFlow<String?>(null)
     private val searchRetries = MutableStateFlow(0)
+    private val directionRefresh = MutableStateFlow(0)
+    private val pendingWordOpen = MutableStateFlow<DictionaryWordOpen>(DictionaryWordOpen.Idle)
 
     val seedState = initializer.state
     val query = currentQuery.asStateFlow()
     val topicId = currentTopicId.asStateFlow()
     val message = actionMessage.asStateFlow()
-    val direction = preferences.searchDirection
-        .catch { actionMessage.value = "Search direction could not be loaded" }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, SearchDirection.EN_TO_VI)
+    val wordOpen = pendingWordOpen.asStateFlow()
+    val direction = directionRefresh.flatMapLatest {
+        preferences.searchDirection.catch { actionMessage.value = "Search direction could not be loaded" }
+    }.stateIn(viewModelScope, SharingStarted.Eagerly, SearchDirection.EN_TO_VI)
     val topics = repository.observeTopics()
         .catch { actionMessage.value = "Topics could not be loaded" }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
@@ -90,20 +99,25 @@ class DictionaryViewModel(
 
     fun setDirection(direction: SearchDirection) {
         viewModelScope.launch {
-            runAction("Search direction could not be saved") { preferences.setSearchDirection(direction) }
+            val saved = runAction("Search direction could not be saved") { preferences.setSearchDirection(direction) }
+            if (saved) directionRefresh.update { it + 1 }
         }
     }
 
     fun openResult(
         result: DictionarySearchResult,
         from: DictionarySearchState.Results,
-        navigate: (Long, List<Long>) -> Boolean,
-    ) = openDictionaryWord(result.wordId, from.direction, from.query, result.matchingMeaningIds, navigate)
+    ) = openDictionaryWord(result.wordId, from.direction, from.query, result.matchingMeaningIds)
 
-    fun openRecent(item: SearchHistoryItem, navigate: (Long, List<Long>) -> Boolean) =
-        openDictionaryWord(item.wordId, direction.value, null, emptyList(), navigate)
+    fun openRecent(item: SearchHistoryItem) =
+        openDictionaryWord(item.wordId, direction.value, null, emptyList())
+
+    fun completeWordOpen(request: DictionaryWordOpen.Ready) {
+        pendingWordOpen.compareAndSet(request, DictionaryWordOpen.Idle)
+    }
 
     fun clearHistory() {
+        if (pendingWordOpen.value != DictionaryWordOpen.Idle) return
         viewModelScope.launch {
             runAction("Recent searches could not be cleared") { repository.clearSearchHistory() }
         }
@@ -131,22 +145,26 @@ class DictionaryViewModel(
         direction: SearchDirection,
         query: String?,
         highlights: List<Long>,
-        navigate: (Long, List<Long>) -> Boolean,
     ) {
-        if (!navigate(wordId, highlights)) return
+        if (!pendingWordOpen.compareAndSet(DictionaryWordOpen.Idle, DictionaryWordOpen.Saving)) return
         viewModelScope.launch {
-            runAction("Recent search could not be saved") { repository.recordWordOpened(wordId, direction, query) }
+            val saved = runAction("Recent search could not be saved") {
+                repository.recordWordOpened(wordId, direction, query)
+            }
+            pendingWordOpen.value = if (saved) DictionaryWordOpen.Ready(wordId, highlights) else DictionaryWordOpen.Idle
         }
     }
 
-    private suspend fun runAction(errorText: String, action: suspend () -> Unit) {
+    private suspend fun runAction(errorText: String, action: suspend () -> Unit): Boolean {
         actionMessage.value = null
-        try {
+        return try {
             action()
+            true
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             actionMessage.value = errorText
+            false
         }
     }
 }

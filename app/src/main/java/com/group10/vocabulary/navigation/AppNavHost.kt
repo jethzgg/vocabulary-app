@@ -1,5 +1,6 @@
 package com.group10.vocabulary.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +39,7 @@ import androidx.navigation.navArgument
 import com.group10.vocabulary.dictionary.DictionaryScreen
 import com.group10.vocabulary.dictionary.DictionarySeedState
 import com.group10.vocabulary.dictionary.DictionaryViewModel
+import com.group10.vocabulary.dictionary.DictionaryWordOpen
 import com.group10.vocabulary.dictionary.WordDetailScreen
 import com.group10.vocabulary.dictionary.WordDetailState
 import kotlinx.coroutines.flow.collectLatest
@@ -69,12 +71,14 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
     val navigation = rememberNavController()
     val entry by navigation.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
+    val wordOpen by dictionary.wordOpen.collectAsStateWithLifecycle()
     val messages = remember { SnackbarHostState() }
     LaunchedEffect(dictionary) {
         dictionary.message.filterNotNull().collectLatest { messages.showSnackbar(it) }
     }
 
     fun openTab(tab: Tab) {
+        if (dictionary.wordOpen.value != DictionaryWordOpen.Idle) return
         navigation.navigate(tab.route) {
             popUpTo(navigation.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -86,22 +90,13 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
         snackbarHost = { SnackbarHost(messages) },
         bottomBar = {
             if (Tab.entries.any { it.route == currentRoute }) {
-                TabBar(currentRoute, ::openTab)
+                TabBar(currentRoute, enabled = wordOpen == DictionaryWordOpen.Idle, openTab = ::openTab)
             }
         },
     ) { padding ->
         NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
             composable(Tab.HOME.route) { HomeScreen { openTab(Tab.DICTIONARY) } }
-            composable(Tab.DICTIONARY.route) {
-                DictionaryScreen(dictionary) { wordId, highlights ->
-                    if (navigation.currentDestination?.route != Tab.DICTIONARY.route) {
-                        false
-                    } else {
-                        navigation.navigate(wordDetailRoute(wordId, highlights)) { launchSingleTop = true }
-                        true
-                    }
-                }
-            }
+            composable(Tab.DICTIONARY.route) { DictionaryScreen(dictionary) }
             composable(Tab.LISTS.route) { PlaceholderScreen("My Lists", "Your saved words will appear here.") }
             composable(Tab.REVIEW.route) { PlaceholderScreen("Review Today", "Save words to start building a review queue.") }
             composable(
@@ -124,14 +119,26 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
             }
         }
     }
+    if (wordOpen != DictionaryWordOpen.Idle) {
+        // Register after NavHost's Back handler so this pending open keeps its destination.
+        BackHandler { }
+    }
+    LaunchedEffect(wordOpen, currentRoute) {
+        val request = wordOpen as? DictionaryWordOpen.Ready ?: return@LaunchedEffect
+        if (navigation.currentDestination?.route == Tab.DICTIONARY.route) {
+            navigation.navigate(wordDetailRoute(request.wordId, request.highlights)) { launchSingleTop = true }
+            dictionary.completeWordOpen(request)
+        }
+    }
 }
 
 @Composable
-private fun TabBar(currentRoute: String?, openTab: (Tab) -> Unit) {
+private fun TabBar(currentRoute: String?, enabled: Boolean, openTab: (Tab) -> Unit) {
     NavigationBar {
         Tab.entries.forEach { tab ->
             NavigationBarItem(
                 selected = currentRoute == tab.route,
+                enabled = enabled,
                 onClick = { openTab(tab) },
                 icon = { Icon(tab.icon, contentDescription = null) },
                 label = { Text(tab.label) },

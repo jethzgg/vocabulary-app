@@ -33,13 +33,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @Composable
-fun DictionaryScreen(viewModel: DictionaryViewModel, openWord: (Long, List<Long>) -> Boolean) {
+fun DictionaryScreen(viewModel: DictionaryViewModel) {
     val query by viewModel.query.collectAsStateWithLifecycle()
     val direction by viewModel.direction.collectAsStateWithLifecycle()
     val topicId by viewModel.topicId.collectAsStateWithLifecycle()
     val topics by viewModel.topics.collectAsStateWithLifecycle()
     val recent by viewModel.recentSearches.collectAsStateWithLifecycle()
     val search by viewModel.search.collectAsStateWithLifecycle()
+    val wordOpen by viewModel.wordOpen.collectAsStateWithLifecycle()
     val focus = LocalFocusManager.current
 
     LazyColumn(
@@ -58,14 +59,15 @@ fun DictionaryScreen(viewModel: DictionaryViewModel, openWord: (Long, List<Long>
                 onTopicChange = viewModel::setTopic,
             )
         }
+        if (wordOpen == DictionaryWordOpen.Saving) item { Text("Saving recent search…") }
         when (val state = search) {
             DictionarySearchState.Idle -> {
-                item { HistoryHeader(recent.isNotEmpty(), viewModel::clearHistory) }
+                item { HistoryHeader(recent.isNotEmpty() && wordOpen == DictionaryWordOpen.Idle, viewModel::clearHistory) }
                 if (recent.isEmpty()) item { Text("No recent searches yet") }
                 items(recent, key = { it.id }) { history ->
                     HistoryRow(history) {
                         focus.clearFocus()
-                        viewModel.openRecent(history, openWord)
+                        viewModel.openRecent(history)
                     }
                 }
             }
@@ -86,7 +88,7 @@ fun DictionaryScreen(viewModel: DictionaryViewModel, openWord: (Long, List<Long>
                 items(state.words, key = { it.wordId }) { word ->
                     SearchResultRow(word) {
                         focus.clearFocus()
-                        viewModel.openResult(word, state, openWord)
+                        viewModel.openResult(word, state)
                     }
                 }
             }
