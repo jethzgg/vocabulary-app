@@ -1,0 +1,1460 @@
+{
+  "schemaVersion": 1,
+  "topics": [
+    {
+      "id": 1,
+      "name": "Travel"
+    },
+    {
+      "id": 2,
+      "name": "Education"
+    },
+    {
+      "id": 3,
+      "name": "Work"
+    },
+    {
+      "id": 4,
+      "name": "Food"
+    },
+    {
+      "id": 5,
+      "name": "Health"
+    },
+    {
+      "id": 6,
+      "name": "Exam Vocabulary"
+    }
+  ],
+  "words": [
+    {
+      "id": 1001,
+      "headword": "itinerary",
+      "ipa": "/aɪˈtɪn.ər.ər.i/",
+      "meanings": [
+        {
+          "id": 10011,
+          "partOfSpeech": "noun",
+          "glossVi": "lịch trình chuyến đi",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100111,
+              "sentenceEn": "We checked our travel itinerary before leaving for the airport.",
+              "translationVi": "Chúng tôi đã kiểm tra lịch trình chuyến đi trước khi ra sân bay."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "kế hoạch hành trình"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1002,
+      "headword": "boarding pass",
+      "ipa": "/ˈbɔː.dɪŋ pɑːs/",
+      "meanings": [
+        {
+          "id": 10021,
+          "partOfSpeech": "noun",
+          "glossVi": "thẻ lên máy bay",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100211,
+              "sentenceEn": "Show your boarding pass at gate six.",
+              "translationVi": "Hãy xuất trình thẻ lên máy bay tại cửa số sáu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1003,
+      "headword": "luggage",
+      "ipa": "/ˈlʌɡ.ɪdʒ/",
+      "meanings": [
+        {
+          "id": 10031,
+          "partOfSpeech": "noun",
+          "glossVi": "hành lý",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100311,
+              "sentenceEn": "Our luggage arrived on the next flight.",
+              "translationVi": "Hành lý của chúng tôi đến trên chuyến bay tiếp theo."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "đồ đạc mang theo"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1004,
+      "headword": "accommodation",
+      "ipa": "/əˌkɒm.əˈdeɪ.ʃən/",
+      "meanings": [
+        {
+          "id": 10041,
+          "partOfSpeech": "noun",
+          "glossVi": "chỗ ở",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100411,
+              "sentenceEn": "We found accommodation near the railway station.",
+              "translationVi": "Chúng tôi tìm được chỗ ở gần ga tàu."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "nơi lưu trú"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1005,
+      "headword": "passport",
+      "ipa": "/ˈpɑːs.pɔːt/",
+      "meanings": [
+        {
+          "id": 10051,
+          "partOfSpeech": "noun",
+          "glossVi": "hộ chiếu",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100511,
+              "sentenceEn": "Keep your passport in a safe pocket.",
+              "translationVi": "Hãy cất hộ chiếu trong một túi an toàn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1006,
+      "headword": "departure",
+      "ipa": "/dɪˈpɑː.tʃər/",
+      "meanings": [
+        {
+          "id": 10061,
+          "partOfSpeech": "noun",
+          "glossVi": "sự khởi hành",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100611,
+              "sentenceEn": "The departure was delayed by heavy rain.",
+              "translationVi": "Chuyến khởi hành bị hoãn vì mưa lớn."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1007,
+      "headword": "customs",
+      "ipa": "/ˈkʌs.təmz/",
+      "meanings": [
+        {
+          "id": 10071,
+          "partOfSpeech": "noun",
+          "glossVi": "hải quan",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100711,
+              "sentenceEn": "We waited for twenty minutes at customs.",
+              "translationVi": "Chúng tôi chờ hai mươi phút tại khu vực hải quan."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1008,
+      "headword": "platform",
+      "ipa": "/ˈplæt.fɔːm/",
+      "meanings": [
+        {
+          "id": 10081,
+          "partOfSpeech": "noun",
+          "glossVi": "sân ga",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100811,
+              "sentenceEn": "The train leaves from platform three.",
+              "translationVi": "Tàu khởi hành từ sân ga số ba."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1009,
+      "headword": "fare",
+      "ipa": "/feər/",
+      "meanings": [
+        {
+          "id": 10091,
+          "partOfSpeech": "noun",
+          "glossVi": "tiền vé",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 100911,
+              "sentenceEn": "The bus fare includes one small bag.",
+              "translationVi": "Tiền vé xe buýt bao gồm một túi nhỏ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1010,
+      "headword": "reservation",
+      "ipa": "/ˌrez.əˈveɪ.ʃən/",
+      "meanings": [
+        {
+          "id": 10101,
+          "partOfSpeech": "noun",
+          "glossVi": "việc đặt trước",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 101011,
+              "sentenceEn": "I made a reservation for two nights.",
+              "translationVi": "Tôi đã đặt trước hai đêm."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "sự đặt chỗ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1011,
+      "headword": "landmark",
+      "ipa": "/ˈlænd.mɑːk/",
+      "meanings": [
+        {
+          "id": 10111,
+          "partOfSpeech": "noun",
+          "glossVi": "địa danh nổi bật",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 101111,
+              "sentenceEn": "The old tower is a local landmark.",
+              "translationVi": "Tháp cổ là một địa danh nổi bật của địa phương."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1012,
+      "headword": "class",
+      "ipa": "/klɑːs/",
+      "meanings": [
+        {
+          "id": 10121,
+          "partOfSpeech": "noun",
+          "glossVi": "hạng ghế",
+          "primary": true,
+          "topicIds": [
+            1
+          ],
+          "examples": [
+            {
+              "id": 101211,
+              "sentenceEn": "I booked a seat in economy class.",
+              "translationVi": "Tôi đã đặt một ghế ở hạng phổ thông."
+            }
+          ]
+        },
+        {
+          "id": 10122,
+          "partOfSpeech": "noun",
+          "glossVi": "lớp học",
+          "primary": false,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 101221,
+              "sentenceEn": "Her English class meets on Thursdays.",
+              "translationVi": "Lớp tiếng Anh của cô ấy học vào thứ Năm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1013,
+      "headword": "lecture",
+      "ipa": "/ˈlek.tʃər/",
+      "meanings": [
+        {
+          "id": 10131,
+          "partOfSpeech": "noun",
+          "glossVi": "bài giảng",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 101311,
+              "sentenceEn": "The lecture starts at nine.",
+              "translationVi": "Bài giảng bắt đầu lúc chín giờ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1014,
+      "headword": "assignment",
+      "ipa": "/əˈsaɪn.mənt/",
+      "meanings": [
+        {
+          "id": 10141,
+          "partOfSpeech": "noun",
+          "glossVi": "bài tập được giao",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 101411,
+              "sentenceEn": "Submit the assignment before Friday.",
+              "translationVi": "Hãy nộp bài tập được giao trước thứ Sáu."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "bài tập được phân công"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1015,
+      "headword": "syllabus",
+      "ipa": "/ˈsɪl.ə.bəs/",
+      "meanings": [
+        {
+          "id": 10151,
+          "partOfSpeech": "noun",
+          "glossVi": "đề cương môn học",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 101511,
+              "sentenceEn": "The syllabus lists the topics for each week.",
+              "translationVi": "Đề cương môn học liệt kê chủ đề của từng tuần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1016,
+      "headword": "scholarship",
+      "ipa": "/ˈskɒl.ə.ʃɪp/",
+      "meanings": [
+        {
+          "id": 10161,
+          "partOfSpeech": "noun",
+          "glossVi": "học bổng",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 101611,
+              "sentenceEn": "She received a scholarship to study chemistry.",
+              "translationVi": "Cô ấy nhận được học bổng để học hóa học."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1017,
+      "headword": "notebook",
+      "ipa": "/ˈnəʊt.bʊk/",
+      "meanings": [
+        {
+          "id": 10171,
+          "partOfSpeech": "noun",
+          "glossVi": "sổ ghi chép",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 101711,
+              "sentenceEn": "I drew the diagram in my notebook.",
+              "translationVi": "Tôi vẽ sơ đồ vào sổ ghi chép."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1018,
+      "headword": "textbook",
+      "ipa": "/ˈtekst.bʊk/",
+      "meanings": [
+        {
+          "id": 10181,
+          "partOfSpeech": "noun",
+          "glossVi": "sách giáo khoa",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 101811,
+              "sentenceEn": "The example is on page ten of the textbook.",
+              "translationVi": "Ví dụ nằm ở trang mười của sách giáo khoa."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1019,
+      "headword": "semester",
+      "ipa": "/sɪˈmes.tər/",
+      "meanings": [
+        {
+          "id": 10191,
+          "partOfSpeech": "noun",
+          "glossVi": "học kỳ",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 101911,
+              "sentenceEn": "Our semester ends in June.",
+              "translationVi": "Học kỳ của chúng tôi kết thúc vào tháng Sáu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1020,
+      "headword": "tutor",
+      "ipa": "/ˈtʃuː.tər/",
+      "meanings": [
+        {
+          "id": 10201,
+          "partOfSpeech": "noun",
+          "glossVi": "gia sư",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 102011,
+              "sentenceEn": "My tutor helped me understand fractions.",
+              "translationVi": "Gia sư giúp tôi hiểu phân số."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1021,
+      "headword": "revise",
+      "ipa": "/rɪˈvaɪz/",
+      "meanings": [
+        {
+          "id": 10211,
+          "partOfSpeech": "verb",
+          "glossVi": "ôn bài",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 102111,
+              "sentenceEn": "I will revise for the exam on Sunday.",
+              "translationVi": "Tôi sẽ ôn bài cho kỳ thi vào Chủ nhật."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1022,
+      "headword": "grade",
+      "ipa": "/ɡreɪd/",
+      "meanings": [
+        {
+          "id": 10221,
+          "partOfSpeech": "noun",
+          "glossVi": "điểm số",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 102211,
+              "sentenceEn": "Mai was pleased with her math grade.",
+              "translationVi": "Mai hài lòng với điểm môn toán của mình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1023,
+      "headword": "attendance",
+      "ipa": "/əˈten.dəns/",
+      "meanings": [
+        {
+          "id": 10231,
+          "partOfSpeech": "noun",
+          "glossVi": "sự có mặt",
+          "primary": true,
+          "topicIds": [
+            2
+          ],
+          "examples": [
+            {
+              "id": 102311,
+              "sentenceEn": "The teacher checked attendance at the start of class.",
+              "translationVi": "Giáo viên điểm danh đầu giờ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1024,
+      "headword": "hypothesis",
+      "ipa": "/haɪˈpɒθ.ə.sɪs/",
+      "meanings": [
+        {
+          "id": 10241,
+          "partOfSpeech": "noun",
+          "glossVi": "giả thuyết",
+          "primary": true,
+          "topicIds": [
+            2,
+            6
+          ],
+          "examples": [
+            {
+              "id": 102411,
+              "sentenceEn": "The experiment tests a simple hypothesis.",
+              "translationVi": "Thí nghiệm kiểm tra một giả thuyết đơn giản."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1025,
+      "headword": "deadline",
+      "ipa": "/ˈded.laɪn/",
+      "meanings": [
+        {
+          "id": 10251,
+          "partOfSpeech": "noun",
+          "glossVi": "hạn chót",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 102511,
+              "sentenceEn": "The deadline for the report is Tuesday.",
+              "translationVi": "Hạn chót nộp báo cáo là thứ Ba."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "hạn cuối"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1026,
+      "headword": "colleague",
+      "ipa": "/ˈkɒl.iːɡ/",
+      "meanings": [
+        {
+          "id": 10261,
+          "partOfSpeech": "noun",
+          "glossVi": "đồng nghiệp",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 102611,
+              "sentenceEn": "A colleague showed me how to use the printer.",
+              "translationVi": "Một đồng nghiệp chỉ tôi cách dùng máy in."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1027,
+      "headword": "meeting",
+      "ipa": "/ˈmiː.tɪŋ/",
+      "meanings": [
+        {
+          "id": 10271,
+          "partOfSpeech": "noun",
+          "glossVi": "cuộc họp",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 102711,
+              "sentenceEn": "We discussed the budget in the morning meeting.",
+              "translationVi": "Chúng tôi thảo luận ngân sách trong cuộc họp buổi sáng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1028,
+      "headword": "invoice",
+      "ipa": "/ˈɪn.vɔɪs/",
+      "meanings": [
+        {
+          "id": 10281,
+          "partOfSpeech": "noun",
+          "glossVi": "hóa đơn thanh toán",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 102811,
+              "sentenceEn": "The supplier sent an invoice for the chairs.",
+              "translationVi": "Nhà cung cấp gửi hóa đơn thanh toán cho số ghế."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1029,
+      "headword": "contract",
+      "ipa": "/ˈkɒn.trækt/",
+      "meanings": [
+        {
+          "id": 10291,
+          "partOfSpeech": "noun",
+          "glossVi": "hợp đồng",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 102911,
+              "sentenceEn": "Read the contract before signing it.",
+              "translationVi": "Hãy đọc hợp đồng trước khi ký."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1030,
+      "headword": "budget",
+      "ipa": "/ˈbʌdʒ.ɪt/",
+      "meanings": [
+        {
+          "id": 10301,
+          "partOfSpeech": "noun",
+          "glossVi": "ngân sách",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103011,
+              "sentenceEn": "We set a budget for the new project.",
+              "translationVi": "Chúng tôi lập ngân sách cho dự án mới."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1031,
+      "headword": "recruit",
+      "ipa": "/rɪˈkruːt/",
+      "meanings": [
+        {
+          "id": 10311,
+          "partOfSpeech": "verb",
+          "glossVi": "tuyển dụng",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103111,
+              "sentenceEn": "The company plans to recruit two engineers.",
+              "translationVi": "Công ty dự định tuyển dụng hai kỹ sư."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1032,
+      "headword": "schedule",
+      "ipa": "/ˈʃedʒ.uːl/",
+      "meanings": [
+        {
+          "id": 10321,
+          "partOfSpeech": "noun",
+          "glossVi": "lịch làm việc",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103211,
+              "sentenceEn": "I checked my schedule before accepting the invitation.",
+              "translationVi": "Tôi kiểm tra lịch làm việc trước khi nhận lời mời."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "thời gian biểu công việc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1033,
+      "headword": "promotion",
+      "ipa": "/prəˈməʊ.ʃən/",
+      "meanings": [
+        {
+          "id": 10331,
+          "partOfSpeech": "noun",
+          "glossVi": "sự thăng chức",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103311,
+              "sentenceEn": "He received a promotion after leading the team for a year.",
+              "translationVi": "Anh ấy được thăng chức sau một năm dẫn dắt đội."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1034,
+      "headword": "delegate",
+      "ipa": "/ˈdel.ɪ.ɡeɪt/",
+      "meanings": [
+        {
+          "id": 10341,
+          "partOfSpeech": "verb",
+          "glossVi": "giao việc",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103411,
+              "sentenceEn": "The manager delegates routine tasks to the team.",
+              "translationVi": "Quản lý giao các công việc thường lệ cho cả nhóm."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1035,
+      "headword": "feedback",
+      "ipa": "/ˈfiːd.bæk/",
+      "meanings": [
+        {
+          "id": 10351,
+          "partOfSpeech": "noun",
+          "glossVi": "ý kiến phản hồi",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103511,
+              "sentenceEn": "I asked for feedback on my presentation.",
+              "translationVi": "Tôi xin ý kiến phản hồi về bài thuyết trình."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1036,
+      "headword": "workspace",
+      "ipa": "/ˈwɜːk.speɪs/",
+      "meanings": [
+        {
+          "id": 10361,
+          "partOfSpeech": "noun",
+          "glossVi": "không gian làm việc",
+          "primary": true,
+          "topicIds": [
+            3
+          ],
+          "examples": [
+            {
+              "id": 103611,
+              "sentenceEn": "We share a quiet workspace on the second floor.",
+              "translationVi": "Chúng tôi dùng chung một không gian làm việc yên tĩnh ở tầng hai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1037,
+      "headword": "ingredient",
+      "ipa": "/ɪnˈɡriː.di.ənt/",
+      "meanings": [
+        {
+          "id": 10371,
+          "partOfSpeech": "noun",
+          "glossVi": "nguyên liệu",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 103711,
+              "sentenceEn": "Ginger is an important ingredient in this soup.",
+              "translationVi": "Gừng là một nguyên liệu quan trọng trong món súp này."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1038,
+      "headword": "recipe",
+      "ipa": "/ˈres.ɪ.pi/",
+      "meanings": [
+        {
+          "id": 10381,
+          "partOfSpeech": "noun",
+          "glossVi": "công thức nấu ăn",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 103811,
+              "sentenceEn": "This recipe uses fresh tomatoes.",
+              "translationVi": "Công thức nấu ăn này dùng cà chua tươi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1039,
+      "headword": "appetizer",
+      "ipa": "/ˈæp.ɪ.taɪ.zər/",
+      "meanings": [
+        {
+          "id": 10391,
+          "partOfSpeech": "noun",
+          "glossVi": "món khai vị",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 103911,
+              "sentenceEn": "We shared an appetizer before the main meal.",
+              "translationVi": "Chúng tôi chia nhau một món khai vị trước món chính."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1040,
+      "headword": "dessert",
+      "ipa": "/dɪˈzɜːt/",
+      "meanings": [
+        {
+          "id": 10401,
+          "partOfSpeech": "noun",
+          "glossVi": "món tráng miệng",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104011,
+              "sentenceEn": "We ordered mango for dessert.",
+              "translationVi": "Chúng tôi gọi xoài làm món tráng miệng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1041,
+      "headword": "broth",
+      "ipa": "/brɒθ/",
+      "meanings": [
+        {
+          "id": 10411,
+          "partOfSpeech": "noun",
+          "glossVi": "nước dùng",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104111,
+              "sentenceEn": "The cook added mushrooms to the broth.",
+              "translationVi": "Đầu bếp thêm nấm vào nước dùng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1042,
+      "headword": "portion",
+      "ipa": "/ˈpɔː.ʃən/",
+      "meanings": [
+        {
+          "id": 10421,
+          "partOfSpeech": "noun",
+          "glossVi": "khẩu phần",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104211,
+              "sentenceEn": "A small portion of rice was enough for me.",
+              "translationVi": "Một khẩu phần cơm nhỏ là đủ với tôi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1043,
+      "headword": "steam",
+      "ipa": "/stiːm/",
+      "meanings": [
+        {
+          "id": 10431,
+          "partOfSpeech": "verb",
+          "glossVi": "hấp",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104311,
+              "sentenceEn": "Steam the fish for ten minutes.",
+              "translationVi": "Hãy hấp cá trong mười phút."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1044,
+      "headword": "simmer",
+      "ipa": "/ˈsɪm.ər/",
+      "meanings": [
+        {
+          "id": 10441,
+          "partOfSpeech": "verb",
+          "glossVi": "đun liu riu",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104411,
+              "sentenceEn": "Let the sauce simmer while you slice the bread.",
+              "translationVi": "Hãy đun xốt liu riu trong khi thái bánh mì."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1045,
+      "headword": "savory",
+      "ipa": "/ˈseɪ.vər.i/",
+      "meanings": [
+        {
+          "id": 10451,
+          "partOfSpeech": "adjective",
+          "glossVi": "có vị mặn đặc trưng",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104511,
+              "sentenceEn": "I prefer savory snacks to sweet ones.",
+              "translationVi": "Tôi thích đồ ăn vặt vị mặn hơn đồ ngọt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1046,
+      "headword": "ripe",
+      "ipa": "/raɪp/",
+      "meanings": [
+        {
+          "id": 10461,
+          "partOfSpeech": "adjective",
+          "glossVi": "chín",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104611,
+              "sentenceEn": "The ripe bananas are ready to eat.",
+              "translationVi": "Những quả chuối chín đã có thể ăn được."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1047,
+      "headword": "whisk",
+      "ipa": "/wɪsk/",
+      "meanings": [
+        {
+          "id": 10471,
+          "partOfSpeech": "verb",
+          "glossVi": "đánh bằng phới",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104711,
+              "sentenceEn": "Whisk the eggs until they are foamy.",
+              "translationVi": "Đánh trứng bằng phới cho đến khi nổi bọt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1048,
+      "headword": "leftovers",
+      "ipa": "/ˈleftˌəʊ.vəz/",
+      "meanings": [
+        {
+          "id": 10481,
+          "partOfSpeech": "noun",
+          "glossVi": "thức ăn thừa",
+          "primary": true,
+          "topicIds": [
+            4
+          ],
+          "examples": [
+            {
+              "id": 104811,
+              "sentenceEn": "Put the leftovers in the fridge.",
+              "translationVi": "Hãy cất thức ăn thừa vào tủ lạnh."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1049,
+      "headword": "symptom",
+      "ipa": "/ˈsɪmp.təm/",
+      "meanings": [
+        {
+          "id": 10491,
+          "partOfSpeech": "noun",
+          "glossVi": "triệu chứng",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 104911,
+              "sentenceEn": "The nurse asked when the first symptom appeared.",
+              "translationVi": "Y tá hỏi triệu chứng đầu tiên xuất hiện khi nào."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1050,
+      "headword": "appointment",
+      "ipa": "/əˈpɔɪnt.mənt/",
+      "meanings": [
+        {
+          "id": 10501,
+          "partOfSpeech": "noun",
+          "glossVi": "lịch hẹn",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105011,
+              "sentenceEn": "I have a dental appointment on Monday.",
+              "translationVi": "Tôi có lịch hẹn khám răng vào thứ Hai."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "cuộc hẹn"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1051,
+      "headword": "prescription",
+      "ipa": "/prɪˈskrɪp.ʃən/",
+      "meanings": [
+        {
+          "id": 10511,
+          "partOfSpeech": "noun",
+          "glossVi": "đơn thuốc",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105111,
+              "sentenceEn": "He took the prescription to the pharmacy.",
+              "translationVi": "Anh ấy mang đơn thuốc đến hiệu thuốc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1052,
+      "headword": "pharmacy",
+      "ipa": "/ˈfɑː.mə.si/",
+      "meanings": [
+        {
+          "id": 10521,
+          "partOfSpeech": "noun",
+          "glossVi": "hiệu thuốc",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105211,
+              "sentenceEn": "There is a pharmacy beside the clinic.",
+              "translationVi": "Có một hiệu thuốc bên cạnh phòng khám."
+            }
+          ],
+          "equivalentGlossesVi": [
+            "nhà thuốc"
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1053,
+      "headword": "fever",
+      "ipa": "/ˈfiː.vər/",
+      "meanings": [
+        {
+          "id": 10531,
+          "partOfSpeech": "noun",
+          "glossVi": "cơn sốt",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105311,
+              "sentenceEn": "The child stayed home because of a fever.",
+              "translationVi": "Em bé ở nhà vì bị sốt."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1054,
+      "headword": "cough",
+      "ipa": "/kɒf/",
+      "meanings": [
+        {
+          "id": 10541,
+          "partOfSpeech": "noun",
+          "glossVi": "cơn ho",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105411,
+              "sentenceEn": "A sudden cough interrupted her speech.",
+              "translationVi": "Một cơn ho bất chợt làm gián đoạn bài phát biểu của cô ấy."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1055,
+      "headword": "bandage",
+      "ipa": "/ˈbæn.dɪdʒ/",
+      "meanings": [
+        {
+          "id": 10551,
+          "partOfSpeech": "noun",
+          "glossVi": "băng gạc",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105511,
+              "sentenceEn": "The nurse covered the small cut with a bandage.",
+              "translationVi": "Y tá che vết cắt nhỏ bằng băng gạc."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1056,
+      "headword": "recovery",
+      "ipa": "/rɪˈkʌv.ər.i/",
+      "meanings": [
+        {
+          "id": 10561,
+          "partOfSpeech": "noun",
+          "glossVi": "sự hồi phục",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105611,
+              "sentenceEn": "His recovery took several weeks.",
+              "translationVi": "Quá trình hồi phục của anh ấy mất vài tuần."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1057,
+      "headword": "clinic",
+      "ipa": "/ˈklɪn.ɪk/",
+      "meanings": [
+        {
+          "id": 10571,
+          "partOfSpeech": "noun",
+          "glossVi": "phòng khám",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105711,
+              "sentenceEn": "The clinic opens at eight in the morning.",
+              "translationVi": "Phòng khám mở cửa lúc tám giờ sáng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1058,
+      "headword": "allergy",
+      "ipa": "/ˈæl.ə.dʒi/",
+      "meanings": [
+        {
+          "id": 10581,
+          "partOfSpeech": "noun",
+          "glossVi": "dị ứng",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105811,
+              "sentenceEn": "She told the restaurant about her peanut allergy.",
+              "translationVi": "Cô ấy báo với nhà hàng về chứng dị ứng đậu phộng."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1059,
+      "headword": "posture",
+      "ipa": "/ˈpɒs.tʃər/",
+      "meanings": [
+        {
+          "id": 10591,
+          "partOfSpeech": "noun",
+          "glossVi": "tư thế",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 105911,
+              "sentenceEn": "The instructor showed us a comfortable sitting posture.",
+              "translationVi": "Người hướng dẫn chỉ chúng tôi một tư thế ngồi thoải mái."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": 1060,
+      "headword": "stretch",
+      "ipa": "/stretʃ/",
+      "meanings": [
+        {
+          "id": 10601,
+          "partOfSpeech": "verb",
+          "glossVi": "giãn cơ",
+          "primary": true,
+          "topicIds": [
+            5
+          ],
+          "examples": [
+            {
+              "id": 106011,
+              "sentenceEn": "We stretch after our morning walk.",
+              "translationVi": "Chúng tôi giãn cơ sau khi đi bộ buổi sáng."
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

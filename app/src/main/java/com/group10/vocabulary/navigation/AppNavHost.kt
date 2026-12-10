@@ -1,0 +1,187 @@
+package com.group10.vocabulary.navigation
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.List
+import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
+import com.group10.vocabulary.dictionary.DictionaryScreen
+import com.group10.vocabulary.dictionary.DictionarySeedState
+import com.group10.vocabulary.dictionary.DictionaryViewModel
+import com.group10.vocabulary.dictionary.WordDetailScreen
+import com.group10.vocabulary.dictionary.WordDetailState
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.filterNotNull
+
+private const val WORD_ID = "wordId"
+private const val HIGHLIGHT_IDS = "highlightMeaningIds"
+private const val WORD_DETAIL = "word_detail"
+
+private enum class Tab(val route: String, val label: String, val icon: ImageVector) {
+    HOME("home", "Home", Icons.Default.Home),
+    DICTIONARY("dictionary", "Dictionary", Icons.Default.Search),
+    LISTS("lists", "My Lists", Icons.AutoMirrored.Filled.List),
+    REVIEW("review", "Review Today", Icons.Default.DateRange),
+}
+
+@Composable
+fun AppNavHost(dictionary: DictionaryViewModel) {
+    val seedState by dictionary.seedState.collectAsStateWithLifecycle()
+    when (val state = seedState) {
+        DictionarySeedState.Loading -> StartupStatus()
+        is DictionarySeedState.Error -> StartupStatus(state.message, dictionary::retrySeed)
+        DictionarySeedState.Ready -> VocabularyNavigation(dictionary)
+    }
+}
+
+@Composable
+private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
+    val navigation = rememberNavController()
+    val entry by navigation.currentBackStackEntryAsState()
+    val currentRoute = entry?.destination?.route
+    val messages = remember { SnackbarHostState() }
+    LaunchedEffect(dictionary) {
+        dictionary.message.filterNotNull().collectLatest { messages.showSnackbar(it) }
+    }
+
+    fun openTab(tab: Tab) {
+        navigation.navigate(tab.route) {
+            popUpTo(navigation.graph.findStartDestination().id) { saveState = true }
+            launchSingleTop = true
+            restoreState = true
+        }
+    }
+
+    Scaffold(
+        snackbarHost = { SnackbarHost(messages) },
+        bottomBar = {
+            if (Tab.entries.any { it.route == currentRoute }) {
+                TabBar(currentRoute, ::openTab)
+            }
+        },
+    ) { padding ->
+        NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
+            composable(Tab.HOME.route) { HomeScreen { openTab(Tab.DICTIONARY) } }
+            composable(Tab.DICTIONARY.route) {
+                DictionaryScreen(dictionary) { wordId, highlights ->
+                    if (navigation.currentDestination?.route != Tab.DICTIONARY.route) {
+                        false
+                    } else {
+                        navigation.navigate(wordDetailRoute(wordId, highlights)) { launchSingleTop = true }
+                        true
+                    }
+                }
+            }
+            composable(Tab.LISTS.route) { PlaceholderScreen("My Lists", "Your saved words will appear here.") }
+            composable(Tab.REVIEW.route) { PlaceholderScreen("Review Today", "Save words to start building a review queue.") }
+            composable(
+                route = "$WORD_DETAIL/{$WORD_ID}?$HIGHLIGHT_IDS={$HIGHLIGHT_IDS}",
+                arguments = listOf(
+                    navArgument(WORD_ID) { type = NavType.LongType },
+                    navArgument(HIGHLIGHT_IDS) {
+                        type = NavType.StringType
+                        nullable = true
+                        defaultValue = null
+                    },
+                ),
+            ) { destination ->
+                val wordId = requireNotNull(destination.arguments).getLong(WORD_ID)
+                val highlights = destination.arguments?.getString(HIGHLIGHT_IDS).orEmpty()
+                    .split(',').mapNotNull(String::toLongOrNull).toSet()
+                val detail = remember(wordId, dictionary) { dictionary.wordDetail(wordId) }
+                val state by detail.collectAsStateWithLifecycle(initialValue = WordDetailState.Loading)
+                WordDetailScreen(state, highlights, navigateBack = { navigation.popBackStack() })
+            }
+        }
+    }
+}
+
+@Composable
+private fun TabBar(currentRoute: String?, openTab: (Tab) -> Unit) {
+    NavigationBar {
+        Tab.entries.forEach { tab ->
+            NavigationBarItem(
+                selected = currentRoute == tab.route,
+                onClick = { openTab(tab) },
+                icon = { Icon(tab.icon, contentDescription = null) },
+                label = { Text(tab.label) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) {
+    Scaffold { padding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (message == null) {
+                CircularProgressIndicator()
+                Text("Loading dictionary")
+            } else {
+                Text(message, style = MaterialTheme.typography.titleMedium)
+                retry?.let { Button(onClick = it) { Text("Retry") } }
+            }
+        }
+    }
+}
+
+@Composable
+private fun HomeScreen(openDictionary: () -> Unit) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp),
+    ) {
+        Text("Home", style = MaterialTheme.typography.headlineMedium)
+        Text("0 due · 0 reviewed", style = MaterialTheme.typography.bodyLarge)
+        Button(onClick = openDictionary) { Text("Open Dictionary") }
+    }
+}
+
+@Composable
+private fun PlaceholderScreen(title: String, body: String) {
+    Column(
+        modifier = Modifier.fillMaxSize().padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Text(title, style = MaterialTheme.typography.headlineMedium)
+        Text(body, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+private fun wordDetailRoute(wordId: Long, highlights: List<Long>): String =
+    if (highlights.isEmpty()) "$WORD_DETAIL/$wordId"
+    else "$WORD_DETAIL/$wordId?$HIGHLIGHT_IDS=${highlights.joinToString(",")}"
