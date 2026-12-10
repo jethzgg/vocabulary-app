@@ -1,10 +1,13 @@
 package com.group10.vocabulary.dictionary
 
 import androidx.activity.compose.setContent
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.click
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
@@ -45,6 +48,7 @@ import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -107,6 +111,71 @@ class DictionaryRecoveryTest {
         val event = repository.observeRecentSearches().first().single()
         assertEquals(1001L, event.wordId)
         assertEquals("itiner", event.queryText)
+    }
+
+    @Test
+    fun backInSameUiTurnAsResultSelectionWaitsForHistoryCommit(): Unit = runBlocking {
+        showDictionaryApp()
+        openDictionary()
+        enterQuery("itiner")
+        waitForText("itinerary")
+
+        val started = CompletableDeferred<Unit>()
+        val release = CompletableDeferred<Unit>()
+        val transaction = launch(Dispatchers.IO) {
+            database.withTransaction {
+                started.complete(Unit)
+                release.await()
+            }
+        }
+        try {
+            withTimeout(5_000) { started.await() }
+            compose.onNodeWithText("itinerary").performScrollTo()
+            val title = hasText("itinerary")
+            val result = compose.onNode(
+                hasClickAction() and (title or hasAnyDescendant(title)),
+                useUnmergedTree = true,
+            ).fetchSemanticsNode()
+            val select = requireNotNull(result.config[SemanticsActions.OnClick].action)
+            compose.runOnUiThread {
+                assertTrue(select())
+                compose.activity.onBackPressedDispatcher.onBackPressed()
+            }
+            compose.onNode(hasText("Dictionary") and isSelected()).assertExists()
+            compose.onAllNodesWithText("Word Detail").assertCountEquals(0)
+        } finally {
+            release.complete(Unit)
+            transaction.join()
+        }
+
+        waitForText("Word Detail")
+        assertEquals(1001L, repository.observeRecentSearches().first().single().wordId)
+        pressBack()
+        compose.waitUntil(timeoutMillis = 8_000) {
+            compose.onAllNodes(hasText("Dictionary") and isSelected()).fetchSemanticsNodes().isNotEmpty()
+        }
+        pressBack()
+        waitForText("Open Dictionary")
+        openDictionary()
+        compose.onNode(hasText("Dictionary") and isSelected()).assertExists()
+    }
+
+    @Test
+    fun completedOpenOutsideDictionaryDoesNotLockHomeNavigation(): Unit = runBlocking {
+        val model = showDictionaryApp()
+        waitForText("Open Dictionary")
+        val direction = SearchDirection.EN_TO_VI
+        val matches = repository.search("itiner", direction, null).first()
+
+        compose.runOnUiThread {
+            model.openResult(matches.single(), DictionarySearchState.Results(matches, "itiner", direction))
+        }
+
+        withTimeout(5_000) { repository.observeRecentSearches().first { it.isNotEmpty() } }
+        compose.waitUntil(timeoutMillis = 5_000) { model.wordOpen.value == DictionaryWordOpen.Idle }
+        compose.onAllNodesWithText("Word Detail").assertCountEquals(0)
+        openDictionary()
+        compose.onNode(hasText("Dictionary") and isSelected()).assertExists()
     }
 
     @Test
@@ -175,6 +244,10 @@ class DictionaryRecoveryTest {
             }
             model
         }
+    }
+
+    private fun pressBack() {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
     }
 
     private fun openDictionary() {

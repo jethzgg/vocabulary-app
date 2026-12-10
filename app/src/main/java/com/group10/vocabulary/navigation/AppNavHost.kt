@@ -119,16 +119,19 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
             }
         }
     }
-    if (wordOpen != DictionaryWordOpen.Idle) {
-        // Register after NavHost's Back handler so this pending open keeps its destination.
-        BackHandler { }
+    if (currentRoute == Tab.DICTIONARY.route) {
+        // A click can start saving just before Back, before the UI observes the new state.
+        BackHandler {
+            if (dictionary.wordOpen.value == DictionaryWordOpen.Idle) navigation.popBackStack()
+        }
     }
     LaunchedEffect(wordOpen, currentRoute) {
         val request = wordOpen as? DictionaryWordOpen.Ready ?: return@LaunchedEffect
-        if (navigation.currentDestination?.route == Tab.DICTIONARY.route) {
+        val route = navigation.currentDestination?.route ?: return@LaunchedEffect
+        if (route == Tab.DICTIONARY.route) {
             navigation.navigate(wordDetailRoute(request.wordId, request.highlights)) { launchSingleTop = true }
-            dictionary.completeWordOpen(request)
         }
+        dictionary.completeWordOpen(request)
     }
 }
 
