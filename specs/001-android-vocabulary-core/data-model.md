@@ -8,11 +8,11 @@ ID là `Long`, thời điểm là epoch milliseconds, ngày đến hạn là `Lo
 
 | Version | Mốc và chủ sở hữu | Thay đổi |
 | --- | --- | --- |
-| 1 | M1 — Vu Duy Quang | Tạo 5 bảng từ điển và `search_history`. Dữ liệu seed đặt ID tường minh, lịch sử dùng ID tự sinh. |
-| 2 | M2 — Le Nguyen Truong Thanh | Migration 1→2 thêm `vocabulary_playlist`, `vocabulary_list_item`, `space_repetition` và chỉ mục. Dữ liệu v1 giữ nguyên. |
-| 3 | M3 — Nguyen Phuc Minh | Migration 2→3 thêm `practice_session`, `practice_result` và chỉ mục. Dữ liệu v1 và v2 giữ nguyên. |
+| 1 | M1 — Nguyễn Phúc Minh | Tạo 5 bảng từ điển và `search_history`. Dữ liệu seed đặt ID tường minh, lịch sử dùng ID tự sinh. |
+| 2 | M2 — Vũ Duy Quang | Migration 1→2 thêm `vocabulary_playlist`, `vocabulary_list_item`, `space_repetition` và chỉ mục. Dữ liệu v1 giữ nguyên. |
+| 3 | M3 — Lê Nguyễn Thành | Migration 2→3 thêm `practice_session`, `practice_result` và chỉ mục. Dữ liệu v1 và v2 giữ nguyên. |
 
-Quang ghép đăng ký entity và migration vào `AppDatabase`. Lưu Room schema của cả ba version ở `app/schemas/`. Test cấu trúc, dữ liệu và ID trên tuyến 1→2, 2→3 và 1→3. Quan hệ dữ liệu chỉ áp dụng qua SQLite FK trong cùng DB. Các mẫu debug và migration là dữ liệu dùng riêng cho test.
+Nguyễn Phúc Minh ghép đăng ký entity và migration vào `AppDatabase`. Lưu Room schema của cả ba version ở `app/schemas/`. Test cấu trúc, dữ liệu và ID trên tuyến 1→2, 2→3 và 1→3. Quan hệ dữ liệu chỉ áp dụng qua SQLite FK trong cùng DB. Các mẫu debug và migration là dữ liệu dùng riêng cho test.
 
 ## V1 — Từ điển và lịch sử tra
 
