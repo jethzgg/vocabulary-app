@@ -23,7 +23,10 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             VocabularyTheme {
-                AppNavHost(dictionary = viewModel(factory = dictionaryFactory))
+                AppNavHost(
+                    dictionary = viewModel(factory = dictionaryFactory),
+                    wordLists = container.wordLists,
+                )
             }
         }
     }
