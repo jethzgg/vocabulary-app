@@ -9,6 +9,11 @@ import com.group10.vocabulary.dictionary.MeaningTopicEntity
 import com.group10.vocabulary.dictionary.SearchHistoryEntity
 import com.group10.vocabulary.dictionary.TopicEntity
 import com.group10.vocabulary.dictionary.WordEntity
+import com.group10.vocabulary.lists.ListDao
+import com.group10.vocabulary.lists.SpaceRepetitionEntity
+import com.group10.vocabulary.lists.VocabularyListItemEntity
+import com.group10.vocabulary.lists.VocabularyPlaylistEntity
+import com.group10.vocabulary.review.ReviewDao
 
 @Database(
     entities = [
@@ -18,10 +23,15 @@ import com.group10.vocabulary.dictionary.WordEntity
         TopicEntity::class,
         MeaningTopicEntity::class,
         SearchHistoryEntity::class,
+        VocabularyPlaylistEntity::class,
+        VocabularyListItemEntity::class,
+        SpaceRepetitionEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dictionaryDao(): DictionaryDao
+    abstract fun listDao(): ListDao
+    abstract fun reviewDao(): ReviewDao
 }
