@@ -134,7 +134,7 @@
 - [X] T043 [US4] (Thành) Implement Quiz question & feedback UI (headword + IPA, 2–4 shuffled option buttons, commit-before-feedback, text + color correctness indicator highlighting correct Vietnamese meaning, locked choices, **Next** / **See Results**, and Quiz summary `listName — X / N (Y%)`) in `app/src/main/java/com/group10/vocabulary/practice/QuizContent.kt`
 - [X] T044 [US4] (Thành) Integrate Quiz mode into `PracticeSessionViewModel` and `PracticeSessionScreen` in `app/src/main/java/com/group10/vocabulary/practice/PracticeSessionViewModel.kt` and `app/src/main/java/com/group10/vocabulary/practice/PracticeSessionScreen.kt`
 - [X] T045 [US4] (Thành) Wire **Quick Quiz** button on List Detail with pre-launch validation displaying **Not enough distinct meanings to start this quiz** without navigation when aborted in `app/src/main/java/com/group10/vocabulary/lists/ListDetailViewModel.kt` and `app/src/main/java/com/group10/vocabulary/lists/ListDetailScreen.kt`
-- [ ] T046 [US4] (Thành) Execute M3 handoff verification (AC-F3.1–F3.3, AC-F4.1–F4.4, `Migration2To3Test`, `PracticeRepositoryTest`) per [quickstart.md](quickstart.md) §3
+- [X] T046 [US4] (Thành) Execute M3 handoff verification (AC-F3.1–F3.3, AC-F4.1–F4.4, `Migration2To3Test`, `PracticeRepositoryTest`) per [quickstart.md](quickstart.md) §3
 
 **Checkpoint (M3 Handoff):** Flashcards and Quick Quizzes work end-to-end offline with `3.json` exported and migrations `1→2→3` green.
 
