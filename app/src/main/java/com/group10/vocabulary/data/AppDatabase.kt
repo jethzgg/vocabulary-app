@@ -13,6 +13,7 @@ import com.group10.vocabulary.lists.ListDao
 import com.group10.vocabulary.lists.SpaceRepetitionEntity
 import com.group10.vocabulary.lists.VocabularyListItemEntity
 import com.group10.vocabulary.lists.VocabularyPlaylistEntity
+import com.group10.vocabulary.review.ReviewDao
 
 @Database(
     entities = [
@@ -32,4 +33,5 @@ import com.group10.vocabulary.lists.VocabularyPlaylistEntity
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dictionaryDao(): DictionaryDao
     abstract fun listDao(): ListDao
+    abstract fun reviewDao(): ReviewDao
 }

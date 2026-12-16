@@ -50,8 +50,15 @@ import com.group10.vocabulary.lists.ListDetailScreen
 import com.group10.vocabulary.lists.ListDetailViewModel
 import com.group10.vocabulary.lists.MyListsScreen
 import com.group10.vocabulary.lists.MyListsViewModel
+import com.group10.vocabulary.BuildConfig
 import com.group10.vocabulary.lists.SaveToListBottomSheet
 import com.group10.vocabulary.lists.WordListRepository
+import com.group10.vocabulary.review.DemoClockBanner
+import com.group10.vocabulary.review.DemoClockDialog
+import com.group10.vocabulary.review.ReviewRepository
+import com.group10.vocabulary.review.ReviewTodayScreen
+import com.group10.vocabulary.review.ReviewTodayViewModel
+import com.group10.vocabulary.time.DebugOffsetClockProvider
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 
@@ -72,12 +79,26 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
 fun AppNavHost(
     dictionary: DictionaryViewModel,
     wordLists: WordListRepository? = null,
+    review: ReviewRepository? = null,
+    debugClock: DebugOffsetClockProvider? = null,
 ) {
     val seedState by dictionary.seedState.collectAsStateWithLifecycle()
+    val clockLoaded = if (debugClock == null) {
+        true
+    } else {
+        LaunchedEffect(debugClock) { debugClock.ensureLoaded() }
+        debugClock.isLoaded.collectAsStateWithLifecycle().value
+    }
     when (val state = seedState) {
         DictionarySeedState.Loading -> StartupStatus()
         is DictionarySeedState.Error -> StartupStatus(state.message, dictionary::retrySeed)
-        DictionarySeedState.Ready -> VocabularyNavigation(dictionary, wordLists)
+        DictionarySeedState.Ready -> {
+            if (!clockLoaded) {
+                StartupStatus()
+            } else {
+                VocabularyNavigation(dictionary, wordLists, review, debugClock)
+            }
+        }
     }
 }
 
@@ -85,6 +106,8 @@ fun AppNavHost(
 private fun VocabularyNavigation(
     dictionary: DictionaryViewModel,
     wordLists: WordListRepository?,
+    review: ReviewRepository?,
+    debugClock: DebugOffsetClockProvider?,
 ) {
     val navigation = rememberNavController()
     val entry by navigation.currentBackStackEntryAsState()
@@ -113,7 +136,15 @@ private fun VocabularyNavigation(
         },
     ) { padding ->
         NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
-            composable(Tab.HOME.route) { HomeScreen { openTab(Tab.DICTIONARY) } }
+            composable(Tab.HOME.route) {
+                val dueSummaryFlow = remember(review) { review?.observeDueSummary() }
+                val dueCount = dueSummaryFlow?.collectAsStateWithLifecycle(initialValue = null)?.value?.totalDueCount ?: 0
+                HomeScreen(
+                    dueCount = dueCount,
+                    openDictionary = { openTab(Tab.DICTIONARY) },
+                    debugClock = debugClock,
+                )
+            }
             composable(Tab.DICTIONARY.route) { DictionaryScreen(dictionary) }
             composable(Tab.LISTS.route) {
                 if (wordLists == null) {
@@ -156,7 +187,22 @@ private fun VocabularyNavigation(
                     )
                 }
             }
-            composable(Tab.REVIEW.route) { PlaceholderScreen("Review Today", "Save words to start building a review queue.") }
+            composable(Tab.REVIEW.route) {
+                if (review == null) {
+                    PlaceholderScreen("Review Today", "Save words to start building a review queue.")
+                } else {
+                    val reviewViewModel: ReviewTodayViewModel = viewModel(
+                        factory = ReviewTodayViewModel.factory(review),
+                    )
+                    ReviewTodayScreen(
+                        viewModel = reviewViewModel,
+                        onOpenWord = { wordId ->
+                            navigation.navigate(wordDetailRoute(wordId, emptyList())) { launchSingleTop = true }
+                        },
+                        onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                    )
+                }
+            }
             composable(
                 route = "$WORD_DETAIL/{$WORD_ID}?$HIGHLIGHT_IDS={$HIGHLIGHT_IDS}",
                 arguments = listOf(
@@ -248,14 +294,31 @@ private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) 
 }
 
 @Composable
-private fun HomeScreen(openDictionary: () -> Unit) {
+private fun HomeScreen(
+    dueCount: Int,
+    openDictionary: () -> Unit,
+    debugClock: DebugOffsetClockProvider? = null,
+) {
+    var showDemoClock by rememberSaveable { mutableStateOf(false) }
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         Text("Home", style = MaterialTheme.typography.headlineMedium)
-        Text("0 due · 0 reviewed", style = MaterialTheme.typography.bodyLarge)
+        Text("$dueCount due · 0 reviewed", style = MaterialTheme.typography.bodyLarge)
+        if (BuildConfig.DEBUG && debugClock != null) {
+            DemoClockBanner(
+                clock = debugClock,
+                onOpenDialog = { showDemoClock = true },
+            )
+        }
         Button(onClick = openDictionary) { Text("Open Dictionary") }
+    }
+    if (showDemoClock && BuildConfig.DEBUG && debugClock != null) {
+        DemoClockDialog(
+            clock = debugClock,
+            onDismiss = { showDemoClock = false },
+        )
     }
 }
 
