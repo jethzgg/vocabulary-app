@@ -45,6 +45,7 @@ fun ListDetailScreen(
     onOpenDictionary: () -> Unit,
     onStartFlashcards: ((Long) -> Unit)? = null,
     onStartQuickQuiz: ((Long) -> Unit)? = null,
+    onQuizSessionStarted: ((Long, Long) -> Unit)? = null,
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val renameOpen by viewModel.renameOpen.collectAsStateWithLifecycle()
@@ -52,6 +53,7 @@ fun ListDetailScreen(
     val renameError by viewModel.renameError.collectAsStateWithLifecycle()
     val deleteConfirmOpen by viewModel.deleteConfirmOpen.collectAsStateWithLifecycle()
     val noticeMessage by viewModel.noticeMessage.collectAsStateWithLifecycle()
+    val isLaunchingQuiz by viewModel.isLaunchingQuiz.collectAsStateWithLifecycle()
 
     val ready = uiState as? ListDetailUiState.Ready
 
@@ -125,7 +127,7 @@ fun ListDetailScreen(
                                             viewModel.showNotice("Practice sessions will be enabled in the next milestone.")
                                         }
                                     },
-                                    enabled = hasWords,
+                                    enabled = hasWords && !isLaunchingQuiz,
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Text("Flashcards")
@@ -133,13 +135,19 @@ fun ListDetailScreen(
                                 OutlinedButton(
                                     onClick = {
                                         viewModel.clearNotice()
-                                        if (onStartQuickQuiz != null) {
-                                            onStartQuickQuiz(detail.id)
-                                        } else {
-                                            viewModel.showNotice("Quick Quiz will be enabled in the next milestone.")
+                                        when {
+                                            onQuizSessionStarted != null -> {
+                                                viewModel.launchQuickQuiz { session ->
+                                                    onQuizSessionStarted(detail.id, session.sessionId)
+                                                }
+                                            }
+                                            onStartQuickQuiz != null -> onStartQuickQuiz(detail.id)
+                                            else -> {
+                                                viewModel.showNotice("Quick Quiz will be enabled in the next milestone.")
+                                            }
                                         }
                                     },
-                                    enabled = hasWords,
+                                    enabled = hasWords && !isLaunchingQuiz,
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     Text("Quick Quiz")

@@ -1,6 +1,7 @@
 package com.group10.vocabulary.practice
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import kotlin.random.Random
 import kotlinx.coroutines.CancellationException
@@ -66,6 +67,7 @@ class PracticeSessionViewModel(
     val uiState: StateFlow<PracticeSessionUiState> = _uiState.asStateFlow()
 
     private var lastLaunchRequest: LaunchRequest? = null
+    private var isExiting: Boolean = false
 
     fun startFlashcards(listId: Long) {
         val request = LaunchRequest.Flashcards(listId)
@@ -83,6 +85,13 @@ class PracticeSessionViewModel(
         val request = LaunchRequest.DailyReview(orderedDueWordIds.toList())
         lastLaunchRequest = request
         launchSession(request)
+    }
+
+    fun attachPrestartedQuiz(session: ActivePracticeSession) {
+        if (_uiState.value !is PracticeSessionUiState.Idle) return
+        isExiting = false
+        lastLaunchRequest = session.listId?.let { LaunchRequest.Quiz(it, Random.Default) }
+        _uiState.value = PracticeSessionUiState.Active(session)
     }
 
     fun practiceAgain() {
@@ -191,23 +200,32 @@ class PracticeSessionViewModel(
             _uiState.value = PracticeSessionUiState.Exited
             return
         }
+        if (current.isFinalAnswerCommitted) {
+            _uiState.value = PracticeSessionUiState.Exited
+            return
+        }
+        if (isExiting) return
+        isExiting = true
         val sessionId = current.session.sessionId
-        val shouldAbandon = !current.isFinalAnswerCommitted
-        _uiState.value = PracticeSessionUiState.Exited
-        if (shouldAbandon) {
-            workScope.launch {
-                try {
-                    gateway.abandonSession(sessionId)
-                } catch (cancelled: CancellationException) {
-                    throw cancelled
-                } catch (_: Exception) {
-                    // Best-effort cleanup; leaving finished_at null keeps the session abandoned.
-                }
+        _uiState.update { state ->
+            if (state is PracticeSessionUiState.Active) state.copy(showExitConfirmation = false) else state
+        }
+        workScope.launch {
+            try {
+                gateway.abandonSession(sessionId)
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (_: Exception) {
+                // Best-effort cleanup; leaving finished_at null keeps the session abandoned.
+            } finally {
+                isExiting = false
+                _uiState.value = PracticeSessionUiState.Exited
             }
         }
     }
 
     private fun launchSession(request: LaunchRequest) {
+        isExiting = false
         _uiState.value = PracticeSessionUiState.Loading
         workScope.launch {
             try {
@@ -344,5 +362,15 @@ class PracticeSessionViewModel(
                 )
             }
         }
+    }
+
+    companion object {
+        fun factory(gateway: PracticeSessionGateway): ViewModelProvider.Factory =
+            object : ViewModelProvider.Factory {
+                @Suppress("UNCHECKED_CAST")
+                override fun <T : ViewModel> create(modelClass: Class<T>): T {
+                    return PracticeSessionViewModel(gateway) as T
+                }
+            }
     }
 }

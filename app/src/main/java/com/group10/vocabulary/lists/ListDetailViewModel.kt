@@ -3,6 +3,11 @@ package com.group10.vocabulary.lists
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.group10.vocabulary.practice.ActivePracticeSession
+import com.group10.vocabulary.practice.INSUFFICIENT_QUIZ_MEANINGS_MESSAGE
+import com.group10.vocabulary.practice.PracticeSessionGateway
+import com.group10.vocabulary.practice.StartQuizResult
+import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -20,6 +25,7 @@ sealed interface ListDetailUiState {
 class ListDetailViewModel(
     private val listId: Long,
     private val wordLists: WordListRepository,
+    private val practice: PracticeSessionGateway? = null,
 ) : ViewModel() {
 
     val uiState: StateFlow<ListDetailUiState> = wordLists.observeListDetail(listId)
@@ -46,6 +52,9 @@ class ListDetailViewModel(
 
     private val _noticeMessage = MutableStateFlow<String?>(null)
     val noticeMessage: StateFlow<String?> = _noticeMessage.asStateFlow()
+
+    private val _isLaunchingQuiz = MutableStateFlow(false)
+    val isLaunchingQuiz: StateFlow<Boolean> = _isLaunchingQuiz.asStateFlow()
 
     fun openRenameDialog(currentName: String) {
         _renameDraft.value = currentName
@@ -106,12 +115,47 @@ class ListDetailViewModel(
         _noticeMessage.value = null
     }
 
+    fun launchQuickQuiz(onQuizStarted: (ActivePracticeSession) -> Unit) {
+        if (_isLaunchingQuiz.value) return
+        val gateway = practice
+        if (gateway == null) {
+            showNotice("Quick Quiz will be enabled in the next milestone.")
+            return
+        }
+        _noticeMessage.value = null
+        _isLaunchingQuiz.value = true
+        viewModelScope.launch {
+            try {
+                when (val result = gateway.startQuizSession(listId)) {
+                    is StartQuizResult.Started -> onQuizStarted(result.session)
+                    StartQuizResult.EmptyList -> {
+                        _noticeMessage.value =
+                            "Add at least 1 word from the Dictionary to start Flashcards or Quick Quiz."
+                    }
+                    StartQuizResult.InsufficientDistinctMeanings -> {
+                        _noticeMessage.value = INSUFFICIENT_QUIZ_MEANINGS_MESSAGE
+                    }
+                }
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (error: Exception) {
+                _noticeMessage.value = error.message ?: "Could not start Quick Quiz."
+            } finally {
+                _isLaunchingQuiz.value = false
+            }
+        }
+    }
+
     companion object {
-        fun factory(listId: Long, wordLists: WordListRepository): ViewModelProvider.Factory =
+        fun factory(
+            listId: Long,
+            wordLists: WordListRepository,
+            practice: PracticeSessionGateway? = null,
+        ): ViewModelProvider.Factory =
             object : ViewModelProvider.Factory {
                 @Suppress("UNCHECKED_CAST")
                 override fun <T : ViewModel> create(modelClass: Class<T>): T {
-                    return ListDetailViewModel(listId, wordLists) as T
+                    return ListDetailViewModel(listId, wordLists, practice) as T
                 }
             }
     }

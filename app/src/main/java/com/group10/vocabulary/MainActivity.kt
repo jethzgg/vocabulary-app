@@ -39,6 +39,7 @@ class MainActivity : ComponentActivity() {
                     dictionary = viewModel(factory = dictionaryFactory),
                     wordLists = container.wordLists,
                     review = container.review,
+                    practice = container.practice,
                     debugClock = container.debugClock,
                 )
             }

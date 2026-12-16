@@ -224,12 +224,60 @@ class PracticeSessionViewModelTest {
         assertEquals(0, restarted.currentIndex)
     }
 
+    @Test
+    fun attachPrestartedQuizActivatesSessionOnceAndSupportsPracticeAgain() = runBlocking {
+        val gateway = FakePracticeGateway()
+        val vm = PracticeSessionViewModel(gateway, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined))
+        val prestarted = (gateway.startQuizSession(7L, Random(1)) as StartQuizResult.Started).session
+        val other = (gateway.startQuizSession(8L, Random(2)) as StartQuizResult.Started).session
+        gateway.startedQuizListIds.clear()
+
+        vm.attachPrestartedQuiz(prestarted)
+        assertEquals(prestarted, (vm.uiState.value as PracticeSessionUiState.Active).session)
+
+        // Subsequent attach while already active must be ignored.
+        vm.attachPrestartedQuiz(other)
+        assertEquals(prestarted, (vm.uiState.value as PracticeSessionUiState.Active).session)
+
+        vm.practiceAgain()
+        assertEquals(listOf(7L), gateway.startedQuizListIds)
+        val restarted = vm.uiState.value as PracticeSessionUiState.Active
+        assertEquals(PracticeType.QUIZ, restarted.session.practiceType)
+        assertEquals(7L, restarted.session.listId)
+    }
+
+    @Test
+    fun confirmExitAwaitsAbandonSessionBeforeTransitioningToExited() = runBlocking {
+        val gateway = FakePracticeGateway()
+        val pendingAbandon = CompletableDeferred<Unit>()
+        gateway.deferredAbandon = pendingAbandon
+        val vm = PracticeSessionViewModel(gateway, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined))
+
+        vm.startFlashcards(1L)
+        vm.requestExit()
+        assertTrue((vm.uiState.value as PracticeSessionUiState.Active).showExitConfirmation)
+
+        vm.confirmExit()
+        // State must remain Active (with dialog dismissed) until abandonSession finishes.
+        val whileExiting = vm.uiState.value as PracticeSessionUiState.Active
+        assertFalse(whileExiting.showExitConfirmation)
+
+        // Duplicate confirmExit while exiting must not invoke abandonSession twice.
+        vm.confirmExit()
+        assertEquals(listOf(10L), gateway.abandonedSessionIds)
+
+        pendingAbandon.complete(Unit)
+        assertEquals(PracticeSessionUiState.Exited, vm.uiState.value)
+    }
+
     private class FakePracticeGateway : PracticeSessionGateway {
         var nextQuizStartResult: StartQuizResult? = null
         var failNextRecord: Boolean = false
         var deferredCommit: CompletableDeferred<Result<RecordAnswerResult>>? = null
+        var deferredAbandon: CompletableDeferred<Unit>? = null
         val recordedCalls = mutableListOf<Triple<Long, Long, PracticeAnswer>>()
         val abandonedSessionIds = mutableListOf<Long>()
+        val startedQuizListIds = mutableListOf<Long>()
         private val correctBySession = mutableMapOf<Long, Int>()
         private val countBySession = mutableMapOf<Long, Int>()
         private val totalsBySession = mutableMapOf<Long, Int>()
@@ -254,6 +302,7 @@ class PracticeSessionViewModelTest {
         }
 
         override suspend fun startQuizSession(listId: Long, random: Random): StartQuizResult {
+            startedQuizListIds += listId
             nextQuizStartResult?.let { return it }
             val id = nextSessionId++
             totalsBySession[id] = 2
@@ -332,6 +381,10 @@ class PracticeSessionViewModelTest {
 
         override suspend fun abandonSession(sessionId: Long) {
             abandonedSessionIds += sessionId
+            deferredAbandon?.let { deferred ->
+                deferredAbandon = null
+                deferred.await()
+            }
         }
 
         private fun flashcard(wordId: Long, headword: String, glossVi: String) =
