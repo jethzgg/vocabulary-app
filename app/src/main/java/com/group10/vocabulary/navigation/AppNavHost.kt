@@ -23,12 +23,16 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -42,12 +46,20 @@ import com.group10.vocabulary.dictionary.DictionaryViewModel
 import com.group10.vocabulary.dictionary.DictionaryWordOpen
 import com.group10.vocabulary.dictionary.WordDetailScreen
 import com.group10.vocabulary.dictionary.WordDetailState
+import com.group10.vocabulary.lists.ListDetailScreen
+import com.group10.vocabulary.lists.ListDetailViewModel
+import com.group10.vocabulary.lists.MyListsScreen
+import com.group10.vocabulary.lists.MyListsViewModel
+import com.group10.vocabulary.lists.SaveToListBottomSheet
+import com.group10.vocabulary.lists.WordListRepository
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 
 private const val WORD_ID = "wordId"
 private const val HIGHLIGHT_IDS = "highlightMeaningIds"
 private const val WORD_DETAIL = "word_detail"
+private const val LIST_ID = "listId"
+private const val LIST_DETAIL = "list_detail"
 
 private enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     HOME("home", "Home", Icons.Default.Home),
@@ -57,17 +69,23 @@ private enum class Tab(val route: String, val label: String, val icon: ImageVect
 }
 
 @Composable
-fun AppNavHost(dictionary: DictionaryViewModel) {
+fun AppNavHost(
+    dictionary: DictionaryViewModel,
+    wordLists: WordListRepository? = null,
+) {
     val seedState by dictionary.seedState.collectAsStateWithLifecycle()
     when (val state = seedState) {
         DictionarySeedState.Loading -> StartupStatus()
         is DictionarySeedState.Error -> StartupStatus(state.message, dictionary::retrySeed)
-        DictionarySeedState.Ready -> VocabularyNavigation(dictionary)
+        DictionarySeedState.Ready -> VocabularyNavigation(dictionary, wordLists)
     }
 }
 
 @Composable
-private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
+private fun VocabularyNavigation(
+    dictionary: DictionaryViewModel,
+    wordLists: WordListRepository?,
+) {
     val navigation = rememberNavController()
     val entry by navigation.currentBackStackEntryAsState()
     val currentRoute = entry?.destination?.route
@@ -97,7 +115,47 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
         NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
             composable(Tab.HOME.route) { HomeScreen { openTab(Tab.DICTIONARY) } }
             composable(Tab.DICTIONARY.route) { DictionaryScreen(dictionary) }
-            composable(Tab.LISTS.route) { PlaceholderScreen("My Lists", "Your saved words will appear here.") }
+            composable(Tab.LISTS.route) {
+                if (wordLists == null) {
+                    PlaceholderScreen("My Lists", "Your saved words will appear here.")
+                } else {
+                    val myListsViewModel: MyListsViewModel = viewModel(
+                        factory = MyListsViewModel.factory(wordLists),
+                    )
+                    MyListsScreen(
+                        viewModel = myListsViewModel,
+                        onOpenList = { listId ->
+                            navigation.navigate(listDetailRoute(listId)) { launchSingleTop = true }
+                        },
+                        onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                    )
+                }
+            }
+            composable(
+                route = "$LIST_DETAIL/{$LIST_ID}",
+                arguments = listOf(navArgument(LIST_ID) { type = NavType.LongType }),
+            ) { destination ->
+                val listId = requireNotNull(destination.arguments).getLong(LIST_ID)
+                if (wordLists == null) {
+                    PlaceholderScreen("My Lists", "Your saved words will appear here.")
+                } else {
+                    val listDetailViewModel: ListDetailViewModel = viewModel(
+                        key = "list_detail_$listId",
+                        factory = ListDetailViewModel.factory(listId, wordLists),
+                    )
+                    ListDetailScreen(
+                        viewModel = listDetailViewModel,
+                        navigateBack = { navigation.popBackStack() },
+                        onOpenWord = { wordId ->
+                            navigation.navigate(wordDetailRoute(wordId, emptyList())) { launchSingleTop = true }
+                        },
+                        onOpenDictionary = {
+                            navigation.popBackStack()
+                            openTab(Tab.DICTIONARY)
+                        },
+                    )
+                }
+            }
             composable(Tab.REVIEW.route) { PlaceholderScreen("Review Today", "Save words to start building a review queue.") }
             composable(
                 route = "$WORD_DETAIL/{$WORD_ID}?$HIGHLIGHT_IDS={$HIGHLIGHT_IDS}",
@@ -115,7 +173,27 @@ private fun VocabularyNavigation(dictionary: DictionaryViewModel) {
                     .split(',').mapNotNull(String::toLongOrNull).toSet()
                 val detail = remember(wordId, dictionary) { dictionary.wordDetail(wordId) }
                 val state by detail.collectAsStateWithLifecycle(initialValue = WordDetailState.Loading)
-                WordDetailScreen(state, highlights, navigateBack = { navigation.popBackStack() })
+                val scheduleFlow = remember(wordId, wordLists) { wordLists?.observeSchedule(wordId) }
+                val schedule = scheduleFlow?.collectAsStateWithLifecycle(initialValue = null)?.value
+                var showSaveSheet by rememberSaveable(wordId) { mutableStateOf(false) }
+
+                WordDetailScreen(
+                    state = state,
+                    highlightMeaningIds = highlights,
+                    navigateBack = { navigation.popBackStack() },
+                    onSaveToList = wordLists?.let { { showSaveSheet = true } },
+                    leitnerBox = schedule?.boxNumber,
+                )
+
+                if (showSaveSheet && wordLists != null) {
+                    val wordLabel = (state as? WordDetailState.Ready)?.word?.headword.orEmpty()
+                    SaveToListBottomSheet(
+                        wordId = wordId,
+                        wordLists = wordLists,
+                        onDismiss = { showSaveSheet = false },
+                        wordLabel = wordLabel,
+                    )
+                }
             }
         }
     }
@@ -195,3 +273,5 @@ private fun PlaceholderScreen(title: String, body: String) {
 private fun wordDetailRoute(wordId: Long, highlights: List<Long>): String =
     if (highlights.isEmpty()) "$WORD_DETAIL/$wordId"
     else "$WORD_DETAIL/$wordId?$HIGHLIGHT_IDS=${highlights.joinToString(",")}"
+
+private fun listDetailRoute(listId: Long): String = "$LIST_DETAIL/$listId"
