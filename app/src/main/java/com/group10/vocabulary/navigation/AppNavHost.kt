@@ -53,6 +53,11 @@ import com.group10.vocabulary.lists.MyListsViewModel
 import com.group10.vocabulary.BuildConfig
 import com.group10.vocabulary.lists.SaveToListBottomSheet
 import com.group10.vocabulary.lists.WordListRepository
+import com.group10.vocabulary.practice.PracticeRepository
+import com.group10.vocabulary.practice.PracticeSessionScreen
+import com.group10.vocabulary.practice.PracticeSessionUiState
+import com.group10.vocabulary.practice.PracticeSessionViewModel
+import com.group10.vocabulary.practice.PracticeType
 import com.group10.vocabulary.review.DemoClockBanner
 import com.group10.vocabulary.review.DemoClockDialog
 import com.group10.vocabulary.review.ReviewRepository
@@ -67,6 +72,9 @@ private const val HIGHLIGHT_IDS = "highlightMeaningIds"
 private const val WORD_DETAIL = "word_detail"
 private const val LIST_ID = "listId"
 private const val LIST_DETAIL = "list_detail"
+private const val PRACTICE = "practice"
+private const val PRACTICE_MODE = "mode"
+private const val SESSION_ID = "sessionId"
 
 private enum class Tab(val route: String, val label: String, val icon: ImageVector) {
     HOME("home", "Home", Icons.Default.Home),
@@ -80,6 +88,7 @@ fun AppNavHost(
     dictionary: DictionaryViewModel,
     wordLists: WordListRepository? = null,
     review: ReviewRepository? = null,
+    practice: PracticeRepository? = null,
     debugClock: DebugOffsetClockProvider? = null,
 ) {
     val seedState by dictionary.seedState.collectAsStateWithLifecycle()
@@ -96,7 +105,7 @@ fun AppNavHost(
             if (!clockLoaded) {
                 StartupStatus()
             } else {
-                VocabularyNavigation(dictionary, wordLists, review, debugClock)
+                VocabularyNavigation(dictionary, wordLists, review, practice, debugClock)
             }
         }
     }
@@ -107,6 +116,7 @@ private fun VocabularyNavigation(
     dictionary: DictionaryViewModel,
     wordLists: WordListRepository?,
     review: ReviewRepository?,
+    practice: PracticeRepository?,
     debugClock: DebugOffsetClockProvider?,
 ) {
     val navigation = rememberNavController()
@@ -172,7 +182,7 @@ private fun VocabularyNavigation(
                 } else {
                     val listDetailViewModel: ListDetailViewModel = viewModel(
                         key = "list_detail_$listId",
-                        factory = ListDetailViewModel.factory(listId, wordLists),
+                        factory = ListDetailViewModel.factory(listId, wordLists, practice),
                     )
                     ListDetailScreen(
                         viewModel = listDetailViewModel,
@@ -183,6 +193,20 @@ private fun VocabularyNavigation(
                         onOpenDictionary = {
                             navigation.popBackStack()
                             openTab(Tab.DICTIONARY)
+                        },
+                        onStartFlashcards = practice?.let {
+                            { targetListId ->
+                                navigation.navigate(practiceFlashcardRoute(targetListId)) {
+                                    launchSingleTop = true
+                                }
+                            }
+                        },
+                        onQuizSessionStarted = practice?.let {
+                            { targetListId, sessionId ->
+                                navigation.navigate(practiceQuizRoute(targetListId, sessionId)) {
+                                    launchSingleTop = true
+                                }
+                            }
                         },
                     )
                 }
@@ -238,6 +262,68 @@ private fun VocabularyNavigation(
                         wordLists = wordLists,
                         onDismiss = { showSaveSheet = false },
                         wordLabel = wordLabel,
+                    )
+                }
+            }
+            composable(
+                route = "$PRACTICE/{$PRACTICE_MODE}?$LIST_ID={$LIST_ID}&$SESSION_ID={$SESSION_ID}",
+                arguments = listOf(
+                    navArgument(PRACTICE_MODE) { type = NavType.StringType },
+                    navArgument(LIST_ID) {
+                        type = NavType.LongType
+                        defaultValue = -1L
+                    },
+                    navArgument(SESSION_ID) {
+                        type = NavType.LongType
+                        defaultValue = -1L
+                    },
+                ),
+            ) { destination ->
+                val args = destination.arguments
+                val modeArg = args?.getString(PRACTICE_MODE).orEmpty()
+                val mode = runCatching { PracticeType.valueOf(modeArg) }.getOrNull()
+                val listId = args?.getLong(LIST_ID)?.takeIf { it > 0L }
+                val sessionId = args?.getLong(SESSION_ID)?.takeIf { it > 0L }
+
+                if (practice == null || mode == null) {
+                    PlaceholderScreen("Practice", "Practice session is unavailable.")
+                } else {
+                    val practiceViewModel: PracticeSessionViewModel = viewModel(
+                        factory = PracticeSessionViewModel.factory(practice),
+                    )
+                    LaunchedEffect(mode, listId, sessionId) {
+                        if (practiceViewModel.uiState.value is PracticeSessionUiState.Idle) {
+                            when (mode) {
+                                PracticeType.FLASHCARD -> {
+                                    if (listId != null) {
+                                        practiceViewModel.startFlashcards(listId)
+                                    }
+                                }
+                                PracticeType.QUIZ -> {
+                                    if (sessionId != null) {
+                                        val prestarted = practice.getActiveSession(sessionId)
+                                        if (prestarted != null) {
+                                            practiceViewModel.attachPrestartedQuiz(prestarted)
+                                        } else if (navigation.currentDestination?.route?.startsWith(PRACTICE) == true) {
+                                            navigation.popBackStack()
+                                        }
+                                    } else if (listId != null) {
+                                        practiceViewModel.startQuiz(listId)
+                                    }
+                                }
+                                PracticeType.DAILY_REVIEW -> {
+                                    practiceViewModel.startDailyReview(emptyList())
+                                }
+                            }
+                        }
+                    }
+                    PracticeSessionScreen(
+                        viewModel = practiceViewModel,
+                        onReturnToOrigin = {
+                            if (navigation.currentDestination?.route?.startsWith(PRACTICE) == true) {
+                                navigation.popBackStack()
+                            }
+                        },
                     )
                 }
             }
@@ -338,3 +424,9 @@ private fun wordDetailRoute(wordId: Long, highlights: List<Long>): String =
     else "$WORD_DETAIL/$wordId?$HIGHLIGHT_IDS=${highlights.joinToString(",")}"
 
 private fun listDetailRoute(listId: Long): String = "$LIST_DETAIL/$listId"
+
+private fun practiceFlashcardRoute(listId: Long): String =
+    "$PRACTICE/${PracticeType.FLASHCARD.name}?$LIST_ID=$listId"
+
+private fun practiceQuizRoute(listId: Long, sessionId: Long): String =
+    "$PRACTICE/${PracticeType.QUIZ.name}?$LIST_ID=$listId&$SESSION_ID=$sessionId"

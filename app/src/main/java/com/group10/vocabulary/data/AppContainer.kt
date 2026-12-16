@@ -8,6 +8,8 @@ import com.group10.vocabulary.dictionary.DictionarySeedImporter
 import com.group10.vocabulary.dictionary.SeedSource
 import com.group10.vocabulary.lists.MIGRATION_1_2
 import com.group10.vocabulary.lists.WordListRepository
+import com.group10.vocabulary.practice.MIGRATION_2_3
+import com.group10.vocabulary.practice.PracticeRepository
 import com.group10.vocabulary.review.ReviewRepository
 import com.group10.vocabulary.time.ClockProvider
 import com.group10.vocabulary.time.DebugOffsetClockProvider
@@ -17,7 +19,7 @@ import com.group10.vocabulary.time.SystemClockProvider
 class AppContainer(context: Context) {
     private val applicationContext = context.applicationContext
     private val database = Room.databaseBuilder(applicationContext, AppDatabase::class.java, "vocabulary.db")
-        .addMigrations(MIGRATION_1_2)
+        .addMigrations(MIGRATION_1_2, MIGRATION_2_3)
         .build()
 
     val preferences = UserPreferencesStore(applicationContext)
@@ -34,6 +36,7 @@ class AppContainer(context: Context) {
     val dictionary = DictionaryRepository(database) { clock.snapshot().epochMillis }
     val wordLists = WordListRepository(database, clock)
     val review = ReviewRepository(database, clock)
+    val practice = PracticeRepository(database, dictionary, clock)
     val dictionaryInitializer = DictionarySeedImporter(
         database,
         SeedSource {

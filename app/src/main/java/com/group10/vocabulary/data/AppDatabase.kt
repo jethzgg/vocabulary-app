@@ -13,6 +13,9 @@ import com.group10.vocabulary.lists.ListDao
 import com.group10.vocabulary.lists.SpaceRepetitionEntity
 import com.group10.vocabulary.lists.VocabularyListItemEntity
 import com.group10.vocabulary.lists.VocabularyPlaylistEntity
+import com.group10.vocabulary.practice.PracticeDao
+import com.group10.vocabulary.practice.PracticeResultEntity
+import com.group10.vocabulary.practice.PracticeSessionEntity
 import com.group10.vocabulary.review.ReviewDao
 
 @Database(
@@ -26,12 +29,15 @@ import com.group10.vocabulary.review.ReviewDao
         VocabularyPlaylistEntity::class,
         VocabularyListItemEntity::class,
         SpaceRepetitionEntity::class,
+        PracticeSessionEntity::class,
+        PracticeResultEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun dictionaryDao(): DictionaryDao
     abstract fun listDao(): ListDao
     abstract fun reviewDao(): ReviewDao
+    abstract fun practiceDao(): PracticeDao
 }
