@@ -185,11 +185,11 @@
 
 **Purpose:** Run cross-owner quality audits, full automated suites, Release APK verification, and timed 3–5 minute offline classroom demo rehearsal.
 
-- [ ] T060 [P] (Minh) Run clean build (`./gradlew clean :app:assembleDebug`), audit `dictionary_seed.json` so all 60–80 words pass F4 distractor count checks, and verify F1 offline in Airplane Mode with Wi-Fi off
+- [X] T060 [P] (Minh) Run clean build (`./gradlew clean :app:assembleDebug`), audit `dictionary_seed.json` so all 60–80 words pass F4 distractor count checks, and verify F1 offline in Airplane Mode with Wi-Fi off
 - [ ] T061 [P] (Quang) Verify all Room migration tests (`1→2`, `2→3`, `1→3`), whole-list shared/exclusive deletion, midnight/timezone rollover, and **Demo Clock** reset behavior on API 35 emulator
 - [ ] T062 [P] (Thành) Verify F3/F4/F6 edge cases (duplicate tap, quiz `<2` guard, 2/5 interruption vs 5/5 final-feedback Force Stop) and audit UI empty states across all 7 screens per [contracts/core-ui.md](contracts/core-ui.md) §3
 - [ ] T063 (Thành) Run full automated verification commands (`./gradlew :app:assembleDebug :app:testDebugUnitTest` and `./gradlew :app:connectedDebugAndroidTest`) on API 35 emulator and record pass/coverage evidence
-- [ ] T064 (Minh) Build `:app:assembleRelease`, install locally signed Release APK (keeping keystore outside repository), and verify Home uses real device date with no **Demo Clock** control and separate storage from `.debug`
+- [X] T064 (Minh) Build `:app:assembleRelease`, install locally signed Release APK (keeping keystore outside repository), and verify Home uses real device date with no **Demo Clock** control and separate storage from `.debug`
 - [ ] T065 (Quang) Reset Debug app data (`adb shell pm clear com.group10.vocabulary.debug`), verify offset `0` and Travel fixture (`1001–1005`), and co-rehearse the F2/F5 portions of the demo script
 - [ ] T066 (Thành) Coordinate full 3–5 minute offline classroom demo rehearsal (Airplane Mode on, Wi-Fi off) per [quickstart.md](quickstart.md) §4 and log final evidence (device API, build variant, fixtures, starting date, timing, and pass results)
 
@@ -245,5 +245,5 @@
 - [X] T069 (Thành) Integrate and complete F4 Quick Quizzes (`QuizOptionNormalizer`, `QuizGenerator`, `startQuizSession`, `QuizContent`, List Detail `<2` guard, and tests `T010`, `T040–T046`) on `main` per `F4 / AC-F4.1–AC-F4.4` (`done`)
 - [ ] T070 (Quang + Thành) Integrate and complete F5 Daily Review with Leitner & Demo Clock (`ClockProvider`, `LeitnerEngine`, `DebugOffsetClockProvider`, `DayRolloverObserver`, `ReviewRepository`, `ReviewTodayScreen`, `DemoClockDialog`, `DAILY_REVIEW` wiring, and tests `T007`, `T009`, `T047–T053`) on `main` per `F5 / AC-F5.1–AC-F5.4` (`missing`)
 - [ ] T071 (Thành + Minh + Quang) Integrate and complete F6 Progress Dashboard, offline Force Stop persistence, Release check, and 3–5 min offline demo (`ProgressRepository`, full `HomeScreen` replacing M1 stub, final 4-tab `AppNavHost`, and `T054–T066`) on `main` per `F6 / AC-F6.1–AC-F6.4 & spec.md §6.3–6.4` (`missing`)
-- [ ] T072 (Minh + Quang) Wire `ClockProvider.snapshot().epochMillis` into `DictionaryRepository` in `app/src/main/java/com/group10/vocabulary/data/AppContainer.kt` once `ClockProvider` merges to `main`, replacing default `System::currentTimeMillis` per `contracts/repository-contracts.md §1.2 & spec.md §5.2` (`partial`)
+- [X] T072 (Minh + Quang) Wire `ClockProvider.snapshot().epochMillis` into `DictionaryRepository` in `app/src/main/java/com/group10/vocabulary/data/AppContainer.kt` once `ClockProvider` merges to `main`, replacing default `System::currentTimeMillis` per `contracts/repository-contracts.md §1.2 & spec.md §5.2` (`done`)
 - [X] T073 (Minh + Thành) Add `ipa: String` to `QuizWordSeed` in `app/src/main/java/com/group10/vocabulary/dictionary/DictionaryModels.kt` and `DictionaryRepository.kt` to avoid N+1 `getWordDetail` queries in `QuizGenerator`, and consolidate duplicate option-key logic between `dictionary/QuizOptionKey.kt` and `practice/QuizOptionNormalizer.kt` per `plan.md §3 & F4` (`done`)
