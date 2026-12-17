@@ -1,24 +1,30 @@
 package com.group10.vocabulary.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -32,7 +38,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -69,6 +79,11 @@ import com.group10.vocabulary.review.ReviewRepository
 import com.group10.vocabulary.review.ReviewTodayScreen
 import com.group10.vocabulary.review.ReviewTodayViewModel
 import com.group10.vocabulary.time.DebugOffsetClockProvider
+import com.group10.vocabulary.ui.theme.BrutalBorderWidth
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
+import com.group10.vocabulary.ui.theme.brutalHardShadow
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
@@ -149,6 +164,7 @@ private fun VocabularyNavigation(
     }
 
     Scaffold(
+        containerColor = BrutalPalette.MintCanvas,
         snackbarHost = { SnackbarHost(messages) },
         bottomBar = {
             if (Tab.entries.any { it.route == currentRoute }) {
@@ -412,34 +428,99 @@ private fun VocabularyNavigation(
 
 @Composable
 private fun TabBar(currentRoute: String?, enabled: Boolean, openTab: (Tab) -> Unit) {
-    NavigationBar {
-        Tab.entries.forEach { tab ->
-            NavigationBarItem(
-                modifier = Modifier.testTag("tab_${tab.route}"),
-                selected = currentRoute == tab.route,
-                enabled = enabled,
-                onClick = { openTab(tab) },
-                icon = { Icon(tab.icon, contentDescription = null) },
-                label = { Text(tab.label) },
-            )
+    val pillShape = RoundedCornerShape(28.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .brutalHardShadow(offsetX = 4.dp, offsetY = 4.dp, cornerRadius = 28.dp),
+        ) {
+            Surface(
+                shape = pillShape,
+                color = BrutalPalette.White,
+                border = BorderStroke(BrutalBorderWidth, BrutalPalette.Ink),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Tab.entries.forEach { tab ->
+                        val selected = currentRoute == tab.route
+                        val tint = when {
+                            !enabled -> BrutalPalette.DisabledContent
+                            selected -> BrutalPalette.Orange
+                            else -> BrutalPalette.Ink
+                        }
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("tab_${tab.route}")
+                                .selectable(
+                                    selected = selected,
+                                    enabled = enabled,
+                                    role = Role.Tab,
+                                    onClick = { openTab(tab) },
+                                )
+                                .padding(vertical = 4.dp, horizontal = 2.dp),
+                        ) {
+                            Icon(
+                                imageVector = tab.icon,
+                                contentDescription = null,
+                                tint = tint,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Text(
+                                text = tab.label,
+                                color = tint,
+                                fontSize = 11.sp,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
+            }
         }
     }
 }
 
 @Composable
 private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) {
-    Scaffold { padding ->
+    Scaffold(containerColor = BrutalPalette.MintCanvas) { padding ->
         Column(
             modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             if (message == null) {
-                CircularProgressIndicator()
-                Text("Loading dictionary")
+                CircularProgressIndicator(color = BrutalPalette.Ink)
+                Text("Loading dictionary", style = MaterialTheme.typography.titleMedium)
             } else {
-                Text(message, style = MaterialTheme.typography.titleMedium)
-                retry?.let { Button(onClick = it) { Text("Retry") } }
+                BrutalCard(containerColor = BrutalPalette.White) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(message, style = MaterialTheme.typography.titleMedium)
+                        retry?.let {
+                            BrutalWrapButton(onClick = it) { Text("Retry") }
+                        }
+                    }
+                }
             }
         }
     }
@@ -456,15 +537,21 @@ private fun FallbackHomeScreen(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Home", style = MaterialTheme.typography.headlineMedium)
-        Text("$dueCount due · 0 reviewed", style = MaterialTheme.typography.bodyLarge)
+        Text("Home", style = MaterialTheme.typography.headlineLarge)
+        BrutalCard(containerColor = BrutalPalette.Cream) {
+            Text(
+                text = "$dueCount due · 0 reviewed",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
         if (BuildConfig.DEBUG && debugClock != null) {
             DemoClockBanner(
                 clock = debugClock,
                 onOpenDialog = { showDemoClock = true },
             )
         }
-        Button(onClick = openDictionary) { Text("Open Dictionary") }
+        BrutalWrapButton(onClick = openDictionary) { Text("Open Dictionary") }
     }
     if (showDemoClock && BuildConfig.DEBUG && debugClock != null) {
         DemoClockDialog(
@@ -478,10 +565,12 @@ private fun FallbackHomeScreen(
 private fun PlaceholderScreen(title: String, body: String) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(title, style = MaterialTheme.typography.headlineMedium)
-        Text(body, style = MaterialTheme.typography.bodyLarge)
+        BrutalCard(containerColor = BrutalPalette.White) {
+            Text(body, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(16.dp))
+        }
     }
 }
 

@@ -12,12 +12,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -26,6 +23,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -34,6 +32,10 @@ import com.group10.vocabulary.BuildConfig
 import com.group10.vocabulary.review.DemoClockBanner
 import com.group10.vocabulary.review.DemoClockDialog
 import com.group10.vocabulary.time.DebugOffsetClockProvider
+import com.group10.vocabulary.ui.theme.BrutalBadge
+import com.group10.vocabulary.ui.theme.BrutalButton
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
 
 @Composable
 fun HomeScreen(
@@ -51,31 +53,31 @@ fun HomeScreen(
             modifier = Modifier.fillMaxSize(),
             contentAlignment = Alignment.Center,
         ) {
-            CircularProgressIndicator()
+            CircularProgressIndicator(color = BrutalPalette.Ink)
         }
 
         is HomeUiState.Ready -> {
             val progress = state.progress
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 item {
-                    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                         Text(
                             text = "Home",
-                            style = MaterialTheme.typography.headlineMedium,
+                            style = MaterialTheme.typography.headlineLarge,
                             modifier = Modifier.semantics { heading() },
                         )
                         Text(
                             text = "Date: ${progress.effectiveDate}",
                             style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            color = BrutalPalette.InkMuted,
                         )
                         Text(
                             text = "${progress.wordsDueToday} due · ${progress.wordsReviewedToday} reviewed",
-                            style = MaterialTheme.typography.bodyLarge,
+                            style = MaterialTheme.typography.titleSmall,
                         )
                     }
                 }
@@ -119,14 +121,20 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        Button(
+                        BrutalButton(
                             onClick = onOpenDictionary,
+                            containerColor = BrutalPalette.Orange,
+                            contentColor = BrutalPalette.Ink,
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                             modifier = Modifier.weight(1f),
                         ) {
                             Text("Open Dictionary")
                         }
-                        OutlinedButton(
+                        BrutalButton(
                             onClick = onOpenLists,
+                            containerColor = BrutalPalette.Indigo,
+                            contentColor = BrutalPalette.White,
+                            contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                             modifier = Modifier.weight(1f),
                         ) {
                             Text("My Lists")
@@ -146,18 +154,24 @@ fun HomeScreen(
 
                 if (progress.recentQuizScores.isEmpty()) {
                     item {
-                        Card(modifier = Modifier.fillMaxWidth()) {
+                        BrutalCard(
+                            containerColor = BrutalPalette.White,
+                            modifier = Modifier.fillMaxWidth(),
+                        ) {
                             Text(
                                 text = "No completed quizzes yet. Finish a Quick Quiz to see your recent scores here.",
                                 style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                color = BrutalPalette.InkMuted,
                                 modifier = Modifier.padding(16.dp),
                             )
                         }
                     }
                 } else {
-                    items(progress.recentQuizScores, key = { it.sessionId }) { quiz ->
-                        RecentQuizCard(quiz = quiz)
+                    itemsIndexed(progress.recentQuizScores, key = { _, q -> q.sessionId }) { index, quiz ->
+                        RecentQuizCard(
+                            quiz = quiz,
+                            containerColor = BrutalPalette.pastelForIndex(index),
+                        )
                     }
                 }
             }
@@ -178,22 +192,29 @@ private fun DueTodayCard(
     onReviewNow: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier) {
+    BrutalCard(
+        containerColor = BrutalPalette.Cream,
+        modifier = modifier,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Words due today", style = MaterialTheme.typography.titleSmall)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Words due today", style = MaterialTheme.typography.labelMedium, color = BrutalPalette.InkMuted)
                 Text("$dueCount", style = MaterialTheme.typography.headlineMedium)
             }
-            OutlinedButton(
+            BrutalButton(
                 onClick = onReviewNow,
+                containerColor = BrutalPalette.White,
+                contentColor = BrutalPalette.Ink,
+                shadowOffset = 2.dp,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 12.dp),
+                    .padding(top = 8.dp),
             ) {
                 Text("Review now")
             }
@@ -208,30 +229,33 @@ private fun ReviewedTodayCard(
     totalWordsReviewed: Int,
     modifier: Modifier = Modifier,
 ) {
-    Card(modifier = modifier) {
+    BrutalCard(
+        containerColor = BrutalPalette.Blush,
+        modifier = modifier,
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp),
+                .padding(12.dp),
             verticalArrangement = Arrangement.SpaceBetween,
         ) {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text("Words reviewed today", style = MaterialTheme.typography.titleSmall)
+            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text("Words reviewed today", style = MaterialTheme.typography.labelMedium, color = BrutalPalette.InkMuted)
                 Text("$reviewedToday", style = MaterialTheme.typography.headlineMedium)
             }
             Column(
-                modifier = Modifier.padding(top = 12.dp),
+                modifier = Modifier.padding(top = 8.dp),
                 verticalArrangement = Arrangement.spacedBy(2.dp),
             ) {
                 Text(
                     text = "Today's attempts: $todayAttempts",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = BrutalPalette.InkMuted,
                 )
                 Text(
                     text = "Total words reviewed: $totalWordsReviewed",
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = BrutalPalette.InkMuted,
                 )
             }
         }
@@ -239,22 +263,36 @@ private fun ReviewedTodayCard(
 }
 
 @Composable
-private fun RecentQuizCard(quiz: CompletedQuizScore) {
-    Card(modifier = Modifier.fillMaxWidth()) {
+private fun RecentQuizCard(
+    quiz: CompletedQuizScore,
+    containerColor: Color,
+) {
+    BrutalCard(
+        containerColor = containerColor,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
-            verticalArrangement = Arrangement.spacedBy(4.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Text(
-                text = "${quiz.listNameSnapshot} — ${quiz.correctAnswers}/${quiz.totalQuestions} (${quiz.scorePercentage}%)",
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = "${quiz.listNameSnapshot} — ${quiz.correctAnswers}/${quiz.totalQuestions} (${quiz.scorePercentage}%)",
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
+                BrutalBadge(text = "quiz")
+            }
             Text(
                 text = "Completed: ${quiz.completedDate}",
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = BrutalPalette.InkMuted,
             )
         }
     }
