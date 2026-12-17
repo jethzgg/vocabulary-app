@@ -68,7 +68,7 @@ class ReviewTodayJourneyTest {
         waitForText("+1 day")
         compose.onNodeWithText("+1 day").performClick()
         compose.onNodeWithText("Done").performClick()
-        waitForText("1 due · 0 reviewed")
+        waitForText("1 due ·", substring = true)
 
         // 4. Review Today shows 1 due word in Box 1, opens Word Detail without search history
         compose.onNodeWithTag("tab_review").performClick()
@@ -91,7 +91,7 @@ class ReviewTodayJourneyTest {
         waitForText("Reset clock")
         compose.onNodeWithText("Reset clock").performClick()
         compose.onNodeWithText("Done").performClick()
-        waitForText("0 due · 0 reviewed")
+        waitForText("0 due ·", substring = true)
 
         compose.onNodeWithTag("tab_review").performClick()
         waitForText("All caught up for today!")

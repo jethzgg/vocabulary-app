@@ -173,7 +173,7 @@
 ### Implementation for User Story 6 (M4)
 - [X] T055 [US6] (Thành) Implement `ProgressRepository` (reactive `observeHomeProgress()` combining `ClockProvider.observeDayKey()`, due count, distinct reviewed today, optional today attempts & total reviewed, and top-5 completed quizzes) per [contracts/repository-contracts.md](contracts/repository-contracts.md) §3.3 in `app/src/main/java/com/group10/vocabulary/progress/ProgressRepository.kt`
 - [X] T056 [US6] (Thành) Implement complete **Home (Progress)** screen and ViewModel (Words due today + **Review now**, Words reviewed today + optional counters, Recent quiz scores with empty state, quick Dictionary CTA, and `BuildConfig.DEBUG` **Demo Clock** entry point) in `app/src/main/java/com/group10/vocabulary/progress/HomeViewModel.kt` and `app/src/main/java/com/group10/vocabulary/progress/HomeScreen.kt`
-- [ ] T057 [US6] (Minh) Finalize 4-tab `AppNavHost.kt` integration connecting Home (F6), Dictionary (F1), My Lists (F2), Review Today (F5), and Practice Session (F3–F5), ensuring process relaunch opens Home without restoring abandoned sessions in `app/src/main/java/com/group10/vocabulary/navigation/AppNavHost.kt` and `app/src/main/java/com/group10/vocabulary/MainActivity.kt`
+- [X] T057 [US6] (Minh) Finalize 4-tab `AppNavHost.kt` integration connecting Home (F6), Dictionary (F1), My Lists (F2), Review Today (F5), and Practice Session (F3–F5), ensuring process relaunch opens Home without restoring abandoned sessions in `app/src/main/java/com/group10/vocabulary/navigation/AppNavHost.kt` and `app/src/main/java/com/group10/vocabulary/MainActivity.kt`
 - [X] T058 [US6] (Thành) Add end-to-end instrumented persistence test covering mid-session 2/5 abandonment vs. 5/5 final-feedback completion in `app/src/androidTest/java/com/group10/vocabulary/integration/PersistenceAndInterruptionTest.kt`
 - [ ] T059 [US6] (Thành) Execute M4 handoff verification (AC-F5.1–F5.4 with Quang, AC-F6.1–F6.4 with 5-question interruption fixture, offline Force Stop/relaunch) per [quickstart.md](quickstart.md) §3
 
@@ -186,11 +186,11 @@
 **Purpose:** Run cross-owner quality audits, full automated suites, Release APK verification, and timed 3–5 minute offline classroom demo rehearsal.
 
 - [X] T060 [P] (Minh) Run clean build (`./gradlew clean :app:assembleDebug`), audit `dictionary_seed.json` so all 60–80 words pass F4 distractor count checks, and verify F1 offline in Airplane Mode with Wi-Fi off
-- [ ] T061 [P] (Quang) Verify all Room migration tests (`1→2`, `2→3`, `1→3`), whole-list shared/exclusive deletion, midnight/timezone rollover, and **Demo Clock** reset behavior on API 35 emulator
+- [X] T061 [P] (Quang) Verify all Room migration tests (`1→2`, `2→3`, `1→3`), whole-list shared/exclusive deletion, midnight/timezone rollover, and **Demo Clock** reset behavior on API 35 emulator
 - [ ] T062 [P] (Thành) Verify F3/F4/F6 edge cases (duplicate tap, quiz `<2` guard, 2/5 interruption vs 5/5 final-feedback Force Stop) and audit UI empty states across all 7 screens per [contracts/core-ui.md](contracts/core-ui.md) §3
 - [ ] T063 (Thành) Run full automated verification commands (`./gradlew :app:assembleDebug :app:testDebugUnitTest` and `./gradlew :app:connectedDebugAndroidTest`) on API 35 emulator and record pass/coverage evidence
 - [X] T064 (Minh) Build `:app:assembleRelease`, install locally signed Release APK (keeping keystore outside repository), and verify Home uses real device date with no **Demo Clock** control and separate storage from `.debug`
-- [ ] T065 (Quang) Reset Debug app data (`adb shell pm clear com.group10.vocabulary.debug`), verify offset `0` and Travel fixture (`1001–1005`), and co-rehearse the F2/F5 portions of the demo script
+- [X] T065 (Quang) Reset Debug app data (`adb shell pm clear com.group10.vocabulary.debug`), verify offset `0` and Travel fixture (`1001–1005`), and co-rehearse the F2/F5 portions of the demo script
 - [ ] T066 (Thành) Coordinate full 3–5 minute offline classroom demo rehearsal (Airplane Mode on, Wi-Fi off) per [quickstart.md](quickstart.md) §4 and log final evidence (device API, build variant, fixtures, starting date, timing, and pass results)
 
 ---
@@ -240,10 +240,10 @@
 
 ## Phase 10: Convergence
 
-- [ ] T067 (Quang + Minh) Integrate and complete F2 Personal Word Lists (`vocabulary_playlist`, `vocabulary_list_item`, `space_repetition`, `Migration1To2`, `2.json`, `WordListRepository`, `SaveToListBottomSheet`, `MyListsScreen`, `ListDetailScreen`, and tests `T008`, `T021–T030`) on `main` per `F2 / AC-F2.1–AC-F2.4` (`missing`)
+- [X] T067 (Quang + Minh) Integrate and complete F2 Personal Word Lists (`vocabulary_playlist`, `vocabulary_list_item`, `space_repetition`, `Migration1To2`, `2.json`, `WordListRepository`, `SaveToListBottomSheet`, `MyListsScreen`, `ListDetailScreen`, and tests `T008`, `T021–T030`) on `main` per `F2 / AC-F2.1–AC-F2.4` (`done`)
 - [X] T068 (Thành + Minh) Integrate and complete F3 Flashcards (`PracticeEntities`, `PracticeDao`, `Migration2To3`, `3.json`, `PracticeRepository.recordAnswer`, shared `PracticeSessionScreen`, and tests `T031–T039`) on `main` per `F3 / AC-F3.1–AC-F3.3` (`done`)
 - [X] T069 (Thành) Integrate and complete F4 Quick Quizzes (`QuizOptionNormalizer`, `QuizGenerator`, `startQuizSession`, `QuizContent`, List Detail `<2` guard, and tests `T010`, `T040–T046`) on `main` per `F4 / AC-F4.1–AC-F4.4` (`done`)
-- [ ] T070 (Quang + Thành) Integrate and complete F5 Daily Review with Leitner & Demo Clock (`ClockProvider`, `LeitnerEngine`, `DebugOffsetClockProvider`, `DayRolloverObserver`, `ReviewRepository`, `ReviewTodayScreen`, `DemoClockDialog`, `DAILY_REVIEW` wiring, and tests `T007`, `T009`, `T047–T053`) on `main` per `F5 / AC-F5.1–AC-F5.4` (`missing`)
+- [X] T070 (Quang + Thành) Integrate and complete F5 Daily Review with Leitner & Demo Clock (`ClockProvider`, `LeitnerEngine`, `DebugOffsetClockProvider`, `DayRolloverObserver`, `ReviewRepository`, `ReviewTodayScreen`, `DemoClockDialog`, `DAILY_REVIEW` wiring, and tests `T007`, `T009`, `T047–T053`) on `main` per `F5 / AC-F5.1–AC-F5.4` (`done`)
 - [ ] T071 (Thành + Minh + Quang) Integrate and complete F6 Progress Dashboard, offline Force Stop persistence, Release check, and 3–5 min offline demo (`ProgressRepository`, full `HomeScreen` replacing M1 stub, final 4-tab `AppNavHost`, and `T054–T066`) on `main` per `F6 / AC-F6.1–AC-F6.4 & spec.md §6.3–6.4` (`missing`)
 - [X] T072 (Minh + Quang) Wire `ClockProvider.snapshot().epochMillis` into `DictionaryRepository` in `app/src/main/java/com/group10/vocabulary/data/AppContainer.kt` once `ClockProvider` merges to `main`, replacing default `System::currentTimeMillis` per `contracts/repository-contracts.md §1.2 & spec.md §5.2` (`done`)
 - [X] T073 (Minh + Thành) Add `ipa: String` to `QuizWordSeed` in `app/src/main/java/com/group10/vocabulary/dictionary/DictionaryModels.kt` and `DictionaryRepository.kt` to avoid N+1 `getWordDetail` queries in `QuizGenerator`, and consolidate duplicate option-key logic between `dictionary/QuizOptionKey.kt` and `practice/QuizOptionNormalizer.kt` per `plan.md §3 & F4` (`done`)

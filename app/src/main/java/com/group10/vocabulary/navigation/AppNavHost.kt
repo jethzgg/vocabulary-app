@@ -69,6 +69,7 @@ import com.group10.vocabulary.review.ReviewRepository
 import com.group10.vocabulary.review.ReviewTodayScreen
 import com.group10.vocabulary.review.ReviewTodayViewModel
 import com.group10.vocabulary.time.DebugOffsetClockProvider
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
@@ -139,6 +140,7 @@ private fun VocabularyNavigation(
 
     fun openTab(tab: Tab) {
         if (dictionary.wordOpen.value != DictionaryWordOpen.Idle) return
+        if (navigation.currentDestination?.route == tab.route) return
         navigation.navigate(tab.route) {
             popUpTo(navigation.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -225,8 +227,10 @@ private fun VocabularyNavigation(
                         },
                         onQuizSessionStarted = practice?.let {
                             { targetListId, sessionId ->
-                                navigation.navigate(practiceQuizRoute(targetListId, sessionId)) {
-                                    launchSingleTop = true
+                                if (navigation.currentDestination?.route?.startsWith(LIST_DETAIL) == true) {
+                                    navigation.navigate(practiceQuizRoute(targetListId, sessionId)) {
+                                        launchSingleTop = true
+                                    }
                                 }
                             }
                         },
@@ -251,12 +255,14 @@ private fun VocabularyNavigation(
                             { dueWordIds ->
                                 if (!isLaunchingDailyReview && dueWordIds.isNotEmpty()) {
                                     isLaunchingDailyReview = true
-                                    scope.launch {
+                                    scope.launch(Dispatchers.Main.immediate) {
                                         try {
                                             repo.startDailyReviewSession(dueWordIds)
                                                 .onSuccess { session ->
-                                                    navigation.navigate(practiceDailyReviewRoute(session.sessionId)) {
-                                                        launchSingleTop = true
+                                                    if (navigation.currentDestination?.route == Tab.REVIEW.route) {
+                                                        navigation.navigate(practiceDailyReviewRoute(session.sessionId)) {
+                                                            launchSingleTop = true
+                                                        }
                                                     }
                                                 }
                                                 .onFailure { error ->
