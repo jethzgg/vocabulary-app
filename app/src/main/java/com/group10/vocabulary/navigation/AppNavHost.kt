@@ -25,6 +25,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -58,6 +59,9 @@ import com.group10.vocabulary.practice.PracticeSessionScreen
 import com.group10.vocabulary.practice.PracticeSessionUiState
 import com.group10.vocabulary.practice.PracticeSessionViewModel
 import com.group10.vocabulary.practice.PracticeType
+import com.group10.vocabulary.progress.HomeScreen as ProgressHomeScreen
+import com.group10.vocabulary.progress.HomeViewModel
+import com.group10.vocabulary.progress.ProgressRepository
 import com.group10.vocabulary.review.DemoClockBanner
 import com.group10.vocabulary.review.DemoClockDialog
 import com.group10.vocabulary.review.ReviewRepository
@@ -66,6 +70,7 @@ import com.group10.vocabulary.review.ReviewTodayViewModel
 import com.group10.vocabulary.time.DebugOffsetClockProvider
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 private const val WORD_ID = "wordId"
 private const val HIGHLIGHT_IDS = "highlightMeaningIds"
@@ -89,6 +94,7 @@ fun AppNavHost(
     wordLists: WordListRepository? = null,
     review: ReviewRepository? = null,
     practice: PracticeRepository? = null,
+    progress: ProgressRepository? = null,
     debugClock: DebugOffsetClockProvider? = null,
 ) {
     val seedState by dictionary.seedState.collectAsStateWithLifecycle()
@@ -105,7 +111,7 @@ fun AppNavHost(
             if (!clockLoaded) {
                 StartupStatus()
             } else {
-                VocabularyNavigation(dictionary, wordLists, review, practice, debugClock)
+                VocabularyNavigation(dictionary, wordLists, review, practice, progress, debugClock)
             }
         }
     }
@@ -117,6 +123,7 @@ private fun VocabularyNavigation(
     wordLists: WordListRepository?,
     review: ReviewRepository?,
     practice: PracticeRepository?,
+    progress: ProgressRepository?,
     debugClock: DebugOffsetClockProvider?,
 ) {
     val navigation = rememberNavController()
@@ -124,6 +131,7 @@ private fun VocabularyNavigation(
     val currentRoute = entry?.destination?.route
     val wordOpen by dictionary.wordOpen.collectAsStateWithLifecycle()
     val messages = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(dictionary) {
         dictionary.message.filterNotNull().collectLatest { messages.showSnackbar(it) }
     }
@@ -147,13 +155,26 @@ private fun VocabularyNavigation(
     ) { padding ->
         NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
             composable(Tab.HOME.route) {
-                val dueSummaryFlow = remember(review) { review?.observeDueSummary() }
-                val dueCount = dueSummaryFlow?.collectAsStateWithLifecycle(initialValue = null)?.value?.totalDueCount ?: 0
-                HomeScreen(
-                    dueCount = dueCount,
-                    openDictionary = { openTab(Tab.DICTIONARY) },
-                    debugClock = debugClock,
-                )
+                if (progress != null) {
+                    val homeViewModel: HomeViewModel = viewModel(
+                        factory = HomeViewModel.factory(progress),
+                    )
+                    ProgressHomeScreen(
+                        viewModel = homeViewModel,
+                        onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                        onOpenLists = { openTab(Tab.LISTS) },
+                        onOpenReview = { openTab(Tab.REVIEW) },
+                        debugClock = debugClock,
+                    )
+                } else {
+                    val dueSummaryFlow = remember(review) { review?.observeDueSummary() }
+                    val dueCount = dueSummaryFlow?.collectAsStateWithLifecycle(initialValue = null)?.value?.totalDueCount ?: 0
+                    FallbackHomeScreen(
+                        dueCount = dueCount,
+                        openDictionary = { openTab(Tab.DICTIONARY) },
+                        debugClock = debugClock,
+                    )
+                }
             }
             composable(Tab.DICTIONARY.route) { DictionaryScreen(dictionary) }
             composable(Tab.LISTS.route) {
@@ -218,12 +239,37 @@ private fun VocabularyNavigation(
                     val reviewViewModel: ReviewTodayViewModel = viewModel(
                         factory = ReviewTodayViewModel.factory(review),
                     )
+                    var isLaunchingDailyReview by remember { mutableStateOf(false) }
                     ReviewTodayScreen(
                         viewModel = reviewViewModel,
                         onOpenWord = { wordId ->
                             navigation.navigate(wordDetailRoute(wordId, emptyList())) { launchSingleTop = true }
                         },
                         onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                        onStartDailyReview = practice?.let { repo ->
+                            { dueWordIds ->
+                                if (!isLaunchingDailyReview && dueWordIds.isNotEmpty()) {
+                                    isLaunchingDailyReview = true
+                                    scope.launch {
+                                        try {
+                                            repo.startDailyReviewSession(dueWordIds)
+                                                .onSuccess { session ->
+                                                    navigation.navigate(practiceDailyReviewRoute(session.sessionId)) {
+                                                        launchSingleTop = true
+                                                    }
+                                                }
+                                                .onFailure { error ->
+                                                    messages.showSnackbar(
+                                                        error.message ?: "Could not start Daily Review.",
+                                                    )
+                                                }
+                                        } finally {
+                                            isLaunchingDailyReview = false
+                                        }
+                                    }
+                                }
+                            }
+                        },
                     )
                 }
             }
@@ -312,7 +358,19 @@ private fun VocabularyNavigation(
                                     }
                                 }
                                 PracticeType.DAILY_REVIEW -> {
-                                    practiceViewModel.startDailyReview(emptyList())
+                                    if (sessionId != null) {
+                                        val prestarted = practice.getActiveSession(sessionId)
+                                        if (prestarted != null) {
+                                            practiceViewModel.attachPrestartedDailyReview(prestarted)
+                                        } else if (navigation.currentDestination?.route?.startsWith(PRACTICE) == true) {
+                                            navigation.popBackStack()
+                                        }
+                                    } else if (review != null) {
+                                        val dueIds = review.snapshotDueWordIds()
+                                        practiceViewModel.startDailyReview(dueIds)
+                                    } else {
+                                        practiceViewModel.startDailyReview(emptyList())
+                                    }
                                 }
                             }
                         }
@@ -380,7 +438,7 @@ private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) 
 }
 
 @Composable
-private fun HomeScreen(
+private fun FallbackHomeScreen(
     dueCount: Int,
     openDictionary: () -> Unit,
     debugClock: DebugOffsetClockProvider? = null,
@@ -430,3 +488,6 @@ private fun practiceFlashcardRoute(listId: Long): String =
 
 private fun practiceQuizRoute(listId: Long, sessionId: Long): String =
     "$PRACTICE/${PracticeType.QUIZ.name}?$LIST_ID=$listId&$SESSION_ID=$sessionId"
+
+private fun practiceDailyReviewRoute(sessionId: Long): String =
+    "$PRACTICE/${PracticeType.DAILY_REVIEW.name}?$SESSION_ID=$sessionId"

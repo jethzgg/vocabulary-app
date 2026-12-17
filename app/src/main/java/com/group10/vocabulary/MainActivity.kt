@@ -40,6 +40,7 @@ class MainActivity : ComponentActivity() {
                     wordLists = container.wordLists,
                     review = container.review,
                     practice = container.practice,
+                    progress = container.progress,
                     debugClock = container.debugClock,
                 )
             }
