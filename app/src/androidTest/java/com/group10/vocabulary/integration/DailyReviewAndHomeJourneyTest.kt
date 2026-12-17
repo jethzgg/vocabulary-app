@@ -4,6 +4,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -54,7 +55,7 @@ class DailyReviewAndHomeJourneyTest {
         }
 
         // 1. Complete a 1-question Quick Quiz on Travel -> 1 / 1 (100%)
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Travel")
         compose.onNodeWithText("Travel").performClick()
         waitForText("Quick Quiz")
@@ -73,7 +74,7 @@ class DailyReviewAndHomeJourneyTest {
 
         // 2. Open Home and verify reactive metrics + Recent quiz score
         compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
-        compose.onNodeWithText("Home").performClick()
+        compose.onNodeWithTag("tab_home").performClick()
         waitForText("0 due · ${afterQuiz.wordsReviewedToday} reviewed")
         compose.onNodeWithText("Today's attempts: ${afterQuiz.todayAttempts}").assertIsDisplayed()
         compose.onNodeWithText("Total words reviewed: ${afterQuiz.totalWordsReviewed}").assertIsDisplayed()
@@ -102,7 +103,7 @@ class DailyReviewAndHomeJourneyTest {
         waitForText("All caught up for today!")
 
         // 5. Return to Home and verify updated metrics on simulated day D+1
-        compose.onNodeWithText("Home").performClick()
+        compose.onNodeWithTag("tab_home").performClick()
         waitForText("0 due · 1 reviewed")
         compose.onNodeWithText("Travel — 1/1 (100%)").performScrollTo().assertIsDisplayed()
     }

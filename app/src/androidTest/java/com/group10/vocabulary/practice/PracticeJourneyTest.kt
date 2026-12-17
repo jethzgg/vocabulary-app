@@ -6,6 +6,7 @@ import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -63,7 +64,7 @@ class PracticeJourneyTest {
         }
 
         // Open My Lists -> Travel
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Travel")
         compose.onNodeWithText("Travel").performClick()
         waitForText("Flashcards")
@@ -143,7 +144,7 @@ class PracticeJourneyTest {
             container.wordLists.addWordToList(listId, 1001L)
         }
 
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Solo")
         compose.onNodeWithText("Solo").performClick()
         waitForText("Quick Quiz")

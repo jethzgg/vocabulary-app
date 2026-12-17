@@ -30,6 +30,7 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filterIsInstance
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After
@@ -148,17 +149,22 @@ class PersistenceAndInterruptionTest {
         vm.startQuiz(listId, Random(7))
 
         for (index in 0 until 5) {
-            val active = vm.uiState.value as PracticeSessionUiState.Active
+            // Await the Active state: startQuiz/submitAnswer complete asynchronously.
+            val active = vm.uiState.filterIsInstance<PracticeSessionUiState.Active>()
+                .first { it.quizFeedback == null }
             val q = (active.currentItem as PracticeItemSnapshot.Quiz).question
             val chosen = if (index < 4) q.correctOptionText else q.options.first { it != q.correctOptionText }
             vm.selectQuizOption(chosen)
+            // Wait for the answer commit before advancing, otherwise Next is a no-op.
+            vm.uiState.filterIsInstance<PracticeSessionUiState.Active>()
+                .first { it.quizFeedback != null }
             if (index < 4) {
                 vm.proceedFromQuizFeedback()
             }
         }
 
         // Stopped right on final 5/5 feedback before tapping See Results
-        val onFinalFeedback = vm.uiState.value as PracticeSessionUiState.Active
+        val onFinalFeedback = vm.uiState.filterIsInstance<PracticeSessionUiState.Active>().first()
         assertTrue(onFinalFeedback.isFinalAnswerCommitted)
         assertTrue(onFinalFeedback.quizFeedback!!.isLastQuestion)
 
