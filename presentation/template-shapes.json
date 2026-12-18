@@ -1,0 +1,839 @@
+﻿[
+    {
+        "shapes":  [
+
+                   ],
+        "layout":  "Custom Layout",
+        "index":  1
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  187.44,
+                           "top":  186.24,
+                           "width":  345.12,
+                           "height":  167.52,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Title Slide",
+        "index":  2
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  10,
+                           "name":  "Picture 3",
+                           "type":  13,
+                           "left":  32.52063,
+                           "top":  31.3715744,
+                           "width":  160.411423,
+                           "height":  48.15701,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  11,
+                           "name":  "Title 6",
+                           "type":  17,
+                           "left":  32.52063,
+                           "top":  190.68,
+                           "width":  578.1482,
+                           "height":  66.8340149,
+                           "text":  "PRESENTATION TITLE",
+                           "font":  "Lato",
+                           "size":  54,
+                           "boundWidth":  570.875061,
+                           "boundHeight":  58.32
+                       },
+                       {
+                           "id":  12,
+                           "name":  "Title 6",
+                           "type":  17,
+                           "left":  32.52063,
+                           "top":  280.915131,
+                           "width":  578.1482,
+                           "height":  66.83409,
+                           "text":  "SUBTITLE. SUBTITLE. SUBTITLE.\rSUBTITLE. SUBTITLE.\r\r\r",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  417.375031,
+                           "boundHeight":  151.2
+                       }
+                   ],
+        "layout":  "1_Title and Content",
+        "index":  3
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "4",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  66.23992,
+                           "width":  683,
+                           "height":  417.59,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Section Header",
+        "index":  4
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  511.250244,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "5",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  20.0040951,
+                           "top":  8.861653,
+                           "width":  679.9918,
+                           "height":  34.3384247,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Chart Placeholder 2",
+                           "type":  14,
+                           "left":  19.5000782,
+                           "top":  110.769211,
+                           "width":  340.5,
+                           "height":  366.605835,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Picture Placeholder 3",
+                           "type":  14,
+                           "left":  366.997559,
+                           "top":  110.769211,
+                           "width":  321.562531,
+                           "height":  366.624969,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Two Content",
+        "index":  5
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "6",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  75.84,
+                           "width":  683,
+                           "height":  404.16,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Comparison",
+        "index":  6
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "7",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  41.64,
+                           "top":  112.07,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  360,
+                           "top":  112.07,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Title 4",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "2_Two Content",
+        "index":  7
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  276.479919,
+                           "top":  17.71,
+                           "width":  425.01,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Text Placeholder 2",
+                           "type":  14,
+                           "left":  277.5001,
+                           "top":  79.62504,
+                           "width":  423.989929,
+                           "height":  435.374969,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Slide Number Placeholder 3",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "8",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       }
+                   ],
+        "layout":  "1_Title Only",
+        "index":  8
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  46.92,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  365.28,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "9",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       }
+                   ],
+        "layout":  "2_Blank",
+        "index":  9
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "10",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  16.87504,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  96.65748,
+                           "width":  683,
+                           "height":  383.342438,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "2_Comparison",
+        "index":  10
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  46.92,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  365.28,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "11",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  16.87504,
+                           "boundHeight":  14.4
+                       }
+                   ],
+        "layout":  "3_Blank",
+        "index":  11
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "12",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  16.87504,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  91.72598,
+                           "width":  683,
+                           "height":  388.273926,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "3_Comparison",
+        "index":  12
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "13",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  16.87504,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 10",
+                           "type":  17,
+                           "left":  329.22,
+                           "top":  237.952042,
+                           "width":  330.549225,
+                           "height":  64.0958252,
+                           "text":  "THANK YOU !",
+                           "font":  "Lato",
+                           "size":  48,
+                           "boundWidth":  322.875031,
+                           "boundHeight":  51.84
+                       }
+                   ],
+        "layout":  "1_Content with Caption",
+        "index":  13
+    }
+]
