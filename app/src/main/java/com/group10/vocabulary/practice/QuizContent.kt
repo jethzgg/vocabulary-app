@@ -7,17 +7,18 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.group10.vocabulary.ui.theme.BrutalBadge
+import com.group10.vocabulary.ui.theme.BrutalButton
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
 
 @Composable
 fun QuizContent(
@@ -39,25 +40,26 @@ fun QuizContent(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        Text(
-            text = "Question ${currentIndex + 1} of $totalQuestions",
-            style = MaterialTheme.typography.labelLarge,
-        )
+        BrutalBadge(text = "Question ${currentIndex + 1} of $totalQuestions")
 
-        Card(modifier = Modifier.fillMaxWidth()) {
+        BrutalCard(
+            containerColor = BrutalPalette.Cream,
+            modifier = Modifier.fillMaxWidth(),
+        ) {
             Column(
                 modifier = Modifier.padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
             ) {
                 Text(
                     text = question.headword,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineLarge,
                     modifier = Modifier.semantics { heading() },
                 )
                 if (question.ipa.isNotBlank()) {
                     Text(
                         text = question.ipa,
                         style = MaterialTheme.typography.bodyLarge,
+                        color = BrutalPalette.InkMuted,
                     )
                 }
             }
@@ -65,23 +67,20 @@ fun QuizContent(
 
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             question.options.forEach { option ->
-                val colors = when {
-                    feedback == null -> CardDefaults.cardColors()
-                    option == feedback.correctOptionText -> CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.primaryContainer,
-                        contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                    )
-                    !feedback.isCorrect && option == feedback.selectedOptionText -> CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.errorContainer,
-                        contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                    )
-                    else -> CardDefaults.cardColors()
+                val optionContainer = when {
+                    feedback == null -> BrutalPalette.White
+                    option == feedback.correctOptionText -> BrutalPalette.SuccessContainer
+                    !feedback.isCorrect && option == feedback.selectedOptionText -> BrutalPalette.DangerContainer
+                    else -> BrutalPalette.White
                 }
 
-                Card(
+                BrutalCard(
                     onClick = { onSelectOption(option) },
                     enabled = feedback == null && !isSubmitting,
-                    colors = colors,
+                    containerColor = optionContainer,
+                    disabledContainerColor = optionContainer,
+                    disabledContentColor = BrutalPalette.Ink,
+                    shadowOffset = 3.dp,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text(
@@ -94,19 +93,13 @@ fun QuizContent(
         }
 
         if (feedback != null) {
-            val bannerColors = if (feedback.isCorrect) {
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.primaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-                )
+            val bannerColor = if (feedback.isCorrect) {
+                BrutalPalette.SuccessContainer
             } else {
-                CardDefaults.cardColors(
-                    containerColor = MaterialTheme.colorScheme.errorContainer,
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer,
-                )
+                BrutalPalette.DangerContainer
             }
-            Card(
-                colors = bannerColors,
+            BrutalCard(
+                containerColor = bannerColor,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
@@ -124,8 +117,10 @@ fun QuizContent(
                 }
             }
 
-            Button(
+            BrutalButton(
                 onClick = onProceed,
+                containerColor = BrutalPalette.Orange,
+                contentColor = BrutalPalette.Ink,
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Text(if (feedback.isLastQuestion) "See Results" else "Next")
@@ -133,14 +128,25 @@ fun QuizContent(
         }
 
         if (submitError != null) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = submitError,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                TextButton(onClick = onRetry, enabled = !isSubmitting) {
-                    Text("Retry")
+            BrutalCard(containerColor = BrutalPalette.DangerContainer) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = submitError,
+                        color = BrutalPalette.Danger,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    BrutalWrapButton(
+                        onClick = onRetry,
+                        enabled = !isSubmitting,
+                        containerColor = BrutalPalette.White,
+                        contentColor = BrutalPalette.Ink,
+                        shadowOffset = 2.dp,
+                    ) {
+                        Text("Retry")
+                    }
                 }
             }
         }

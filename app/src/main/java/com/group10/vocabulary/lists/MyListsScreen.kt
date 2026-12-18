@@ -1,6 +1,5 @@
 package com.group10.vocabulary.lists
 
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,30 +11,32 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.group10.vocabulary.ui.theme.BrutalBadge
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalCardShape
+import com.group10.vocabulary.ui.theme.BrutalFab
+import com.group10.vocabulary.ui.theme.BrutalIconBox
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalSquareIconButton
+import com.group10.vocabulary.ui.theme.BrutalTextField
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
 
 @Composable
 fun MyListsScreen(
@@ -55,33 +56,33 @@ fun MyListsScreen(
         } else {
             LazyColumn(
                 modifier = Modifier.fillMaxSize(),
-                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 88.dp),
+                contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 16.dp, bottom = 92.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 item {
                     Text(
                         text = "My Lists",
-                        style = MaterialTheme.typography.headlineMedium,
+                        style = MaterialTheme.typography.headlineLarge,
                         modifier = Modifier.semantics { heading() },
                     )
                 }
-                items(lists, key = { it.id }) { item ->
+                itemsIndexed(lists, key = { _, item -> item.id }) { index, item ->
                     WordListCard(
                         item = item,
+                        containerColor = BrutalPalette.pastelForIndex(index),
                         onOpen = { onOpenList(item.id) },
                         onRename = { viewModel.openRenameDialog(item) },
                         onDelete = { viewModel.openDeleteDialog(item) },
                     )
                 }
             }
-            FloatingActionButton(
+            BrutalFab(
                 onClick = viewModel::openCreateDialog,
+                contentDescription = "Create List",
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(16.dp),
-            ) {
-                Icon(Icons.Default.Add, contentDescription = "Create List")
-            }
+            )
         }
     }
 
@@ -103,25 +104,40 @@ private fun EmptyListsState(
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
+            .padding(20.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterVertically),
     ) {
         Text(
             text = "My Lists",
-            style = MaterialTheme.typography.headlineMedium,
+            style = MaterialTheme.typography.headlineLarge,
             modifier = Modifier.semantics { heading() },
         )
-        Text(
-            text = "You haven't created any word lists yet. Create a list or browse the dictionary to start saving words.",
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Button(onClick = onCreateList) {
-                Text("Create List")
-            }
-            OutlinedButton(onClick = onOpenDictionary) {
-                Text("Open Dictionary")
+        BrutalCard(containerColor = BrutalPalette.Cream) {
+            Column(
+                modifier = Modifier.padding(18.dp),
+                verticalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                Text(
+                    text = "You haven't created any word lists yet. Create a list or browse the dictionary to start saving words.",
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = BrutalPalette.InkMuted,
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    BrutalWrapButton(
+                        onClick = onCreateList,
+                        containerColor = BrutalPalette.Orange,
+                        contentColor = BrutalPalette.Ink,
+                    ) {
+                        Text("Create List")
+                    }
+                    BrutalWrapButton(
+                        onClick = onOpenDictionary,
+                        containerColor = BrutalPalette.Indigo,
+                        contentColor = BrutalPalette.White,
+                    ) {
+                        Text("Open Dictionary")
+                    }
+                }
             }
         }
     }
@@ -130,37 +146,46 @@ private fun EmptyListsState(
 @Composable
 private fun WordListCard(
     item: WordListSummary,
+    containerColor: Color,
     onOpen: () -> Unit,
     onRename: () -> Unit,
     onDelete: () -> Unit,
 ) {
     val countLabel = if (item.wordCount == 1) "1 word" else "${item.wordCount} words"
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onOpen),
+    BrutalCard(
+        containerColor = containerColor,
+        onClick = onOpen,
+        modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = 16.dp, top = 12.dp, bottom = 12.dp, end = 8.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
+            BrutalIconBox(icon = Icons.AutoMirrored.Filled.List)
             Column(modifier = Modifier.weight(1f)) {
                 Text(item.name, style = MaterialTheme.typography.titleMedium)
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = countLabel,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                Spacer(Modifier.height(4.dp))
+                BrutalBadge(text = countLabel)
             }
-            IconButton(onClick = onRename) {
-                Icon(Icons.Default.Edit, contentDescription = "Rename ${item.name}")
-            }
-            IconButton(onClick = onDelete) {
-                Icon(Icons.Default.Delete, contentDescription = "Delete ${item.name}")
-            }
+            BrutalSquareIconButton(
+                icon = Icons.Default.Edit,
+                contentDescription = "Rename ${item.name}",
+                onClick = onRename,
+                containerColor = BrutalPalette.White,
+                size = 36.dp,
+                shadowOffset = 2.dp,
+            )
+            BrutalSquareIconButton(
+                icon = Icons.Default.Delete,
+                contentDescription = "Delete ${item.name}",
+                onClick = onDelete,
+                containerColor = BrutalPalette.White,
+                size = 36.dp,
+                shadowOffset = 2.dp,
+            )
         }
     }
 }
@@ -196,19 +221,33 @@ private fun MyListsDialogs(
         )
         is MyListsDialogState.ConfirmDelete -> AlertDialog(
             onDismissRequest = onDismiss,
-            title = { Text("Delete \"${state.listName}\"?") },
+            containerColor = BrutalPalette.White,
+            shape = BrutalCardShape,
+            title = { Text("Delete \"${state.listName}\"?", style = MaterialTheme.typography.titleLarge) },
             text = {
                 Text(
                     "Words in this list that are not saved in any other list will also be removed from your daily review schedule.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = BrutalPalette.InkMuted,
                 )
             },
             confirmButton = {
-                Button(onClick = onConfirmDelete) {
+                BrutalWrapButton(
+                    onClick = onConfirmDelete,
+                    containerColor = BrutalPalette.Orange,
+                    contentColor = BrutalPalette.Ink,
+                    shadowOffset = 2.dp,
+                ) {
                     Text("Delete")
                 }
             },
             dismissButton = {
-                TextButton(onClick = onDismiss) {
+                BrutalWrapButton(
+                    onClick = onDismiss,
+                    containerColor = BrutalPalette.Indigo,
+                    contentColor = BrutalPalette.White,
+                    shadowOffset = 2.dp,
+                ) {
                     Text("Cancel")
                 }
             },
@@ -228,25 +267,36 @@ internal fun ListNameDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(title) },
+        containerColor = BrutalPalette.White,
+        shape = BrutalCardShape,
+        title = { Text(title, style = MaterialTheme.typography.titleLarge) },
         text = {
-            OutlinedTextField(
+            BrutalTextField(
                 value = draftName,
                 onValueChange = onDraftChange,
-                label = { Text("List name") },
+                label = "List name",
                 singleLine = true,
                 isError = errorMessage != null,
-                supportingText = errorMessage?.let { msg -> { Text(msg) } },
-                modifier = Modifier.fillMaxWidth(),
+                supportingText = errorMessage,
             )
         },
         confirmButton = {
-            Button(onClick = onConfirm) {
+            BrutalWrapButton(
+                onClick = onConfirm,
+                containerColor = BrutalPalette.Orange,
+                contentColor = BrutalPalette.Ink,
+                shadowOffset = 2.dp,
+            ) {
                 Text(confirmLabel)
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            BrutalWrapButton(
+                onClick = onDismiss,
+                containerColor = BrutalPalette.Indigo,
+                contentColor = BrutalPalette.White,
+                shadowOffset = 2.dp,
+            ) {
                 Text("Cancel")
             }
         },

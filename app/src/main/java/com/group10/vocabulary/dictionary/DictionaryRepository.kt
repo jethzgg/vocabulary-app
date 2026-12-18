@@ -95,6 +95,7 @@ private fun WordDetail.toQuizSeed(): QuizWordSeed {
         secondaryGlossesVi = meanings.filterNot { it.isPrimary }.map { it.glossVi },
         equivalentGlossesVi = meanings.flatMap { it.equivalentGlossesVi }.distinct(),
         primaryTopicIds = primary.topics.map { it.id },
+        ipa = ipa,
     )
 }
 

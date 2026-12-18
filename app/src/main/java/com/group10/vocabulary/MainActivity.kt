@@ -1,7 +1,9 @@
 package com.group10.vocabulary
 
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.lifecycle.lifecycleScope
@@ -17,7 +19,10 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.light(AndroidColor.TRANSPARENT, AndroidColor.TRANSPARENT),
+        )
         val container = (application as VocabularyApplication).container
         lifecycleScope.launch { container.initializeClock() }
         lifecycle.addObserver(
@@ -40,6 +45,7 @@ class MainActivity : ComponentActivity() {
                     wordLists = container.wordLists,
                     review = container.review,
                     practice = container.practice,
+                    progress = container.progress,
                     debugClock = container.debugClock,
                 )
             }

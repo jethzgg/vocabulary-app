@@ -8,23 +8,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.group10.vocabulary.ui.theme.BrutalBackButton
+import com.group10.vocabulary.ui.theme.BrutalBadge
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
 
 @Composable
 fun WordDetailScreen(
@@ -35,19 +34,24 @@ fun WordDetailScreen(
     leitnerBox: Int? = null,
 ) {
     Column(modifier = Modifier.fillMaxSize()) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            IconButton(onClick = navigateBack) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
-            }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            BrutalBackButton(onClick = navigateBack)
             Text("Word Detail", style = MaterialTheme.typography.titleLarge)
         }
         when (state) {
-            WordDetailState.Loading -> CircularProgressIndicator(Modifier.padding(20.dp))
+            WordDetailState.Loading -> CircularProgressIndicator(
+                color = BrutalPalette.Ink,
+                modifier = Modifier.padding(20.dp),
+            )
             WordDetailState.Unavailable -> Text("Word not found", modifier = Modifier.padding(20.dp))
             WordDetailState.Failed -> Text(
                 "Word details could not be loaded",
                 modifier = Modifier.padding(20.dp),
-                color = MaterialTheme.colorScheme.error,
+                color = BrutalPalette.Danger,
             )
             is WordDetailState.Ready -> WordContent(state.word, highlightMeaningIds, onSaveToList, leitnerBox)
         }
@@ -63,50 +67,91 @@ private fun WordContent(
 ) {
     LazyColumn(
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(20.dp),
+        contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
         item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    word.headword,
-                    style = MaterialTheme.typography.headlineMedium,
-                    modifier = Modifier.semantics { heading() },
-                )
-                Text(word.ipa, style = MaterialTheme.typography.bodyLarge)
-                leitnerBox?.let { Text("Box $it", style = MaterialTheme.typography.labelLarge) }
-                Button(onClick = { onSaveToList?.invoke(word.wordId) }, enabled = onSaveToList != null) {
-                    Text("Save to list")
+            BrutalCard(
+                containerColor = BrutalPalette.Cream,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Text(
+                            word.headword,
+                            style = MaterialTheme.typography.headlineLarge,
+                            modifier = Modifier.weight(1f).semantics { heading() },
+                        )
+                        leitnerBox?.let {
+                            BrutalBadge(text = "Box $it", containerColor = BrutalPalette.White)
+                        }
+                    }
+                    Text(word.ipa, style = MaterialTheme.typography.bodyLarge, color = BrutalPalette.InkMuted)
+                    BrutalWrapButton(
+                        onClick = { onSaveToList?.invoke(word.wordId) },
+                        enabled = onSaveToList != null,
+                        containerColor = BrutalPalette.Orange,
+                        contentColor = BrutalPalette.Ink,
+                    ) {
+                        Text("Save to list")
+                    }
                 }
             }
         }
-        items(word.meanings, key = { it.id }) { meaning ->
-            MeaningCard(meaning, meaning.id in highlights)
+        itemsIndexed(word.meanings, key = { _, m -> m.id }) { index, meaning ->
+            val highlighted = meaning.id in highlights
+            val cardColor = if (highlighted) {
+                BrutalPalette.Sky
+            } else {
+                BrutalPalette.pastelForIndex(index + 1)
+            }
+            MeaningCard(meaning = meaning, containerColor = cardColor)
         }
     }
 }
 
 @Composable
-private fun MeaningCard(meaning: WordMeaning, highlighted: Boolean) {
-    val colors = if (highlighted) {
-        CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primaryContainer,
-            contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-        )
-    } else {
-        CardDefaults.cardColors()
-    }
-    Card(modifier = Modifier.fillMaxWidth(), colors = colors) {
-        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(meaning.glossVi, style = MaterialTheme.typography.titleMedium)
-            Text(meaning.partOfSpeech, style = MaterialTheme.typography.labelLarge)
+private fun MeaningCard(meaning: WordMeaning, containerColor: Color) {
+    BrutalCard(
+        containerColor = containerColor,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = meaning.glossVi,
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f).padding(end = 8.dp),
+                )
+                BrutalBadge(text = meaning.partOfSpeech)
+            }
             if (meaning.topics.isNotEmpty()) {
-                Text(meaning.topics.joinToString(" · ") { it.name }, style = MaterialTheme.typography.labelMedium)
+                Text(
+                    text = meaning.topics.joinToString(" · ") { it.name },
+                    style = MaterialTheme.typography.labelMedium,
+                    color = BrutalPalette.InkMuted,
+                )
             }
             meaning.examples.forEach { example ->
-                Column {
+                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
                     Text(example.sentenceEn, style = MaterialTheme.typography.bodyMedium)
-                    example.translationVi?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
+                    example.translationVi?.let {
+                        Text(it, style = MaterialTheme.typography.bodySmall, color = BrutalPalette.InkMuted)
+                    }
                 }
             }
         }

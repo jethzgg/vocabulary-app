@@ -47,6 +47,7 @@ data class QuizWordSeed(
     val secondaryGlossesVi: List<String>,
     val equivalentGlossesVi: List<String>,
     val primaryTopicIds: List<Long>,
+    val ipa: String = "",
 )
 
 data class PrimaryMeaningCandidate(val wordId: Long, val glossVi: String, val topicIds: List<Long>)

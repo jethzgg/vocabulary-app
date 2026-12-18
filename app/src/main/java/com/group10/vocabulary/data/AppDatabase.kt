@@ -16,6 +16,7 @@ import com.group10.vocabulary.lists.VocabularyPlaylistEntity
 import com.group10.vocabulary.practice.PracticeDao
 import com.group10.vocabulary.practice.PracticeResultEntity
 import com.group10.vocabulary.practice.PracticeSessionEntity
+import com.group10.vocabulary.progress.ProgressDao
 import com.group10.vocabulary.review.ReviewDao
 
 @Database(
@@ -40,4 +41,5 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun listDao(): ListDao
     abstract fun reviewDao(): ReviewDao
     abstract fun practiceDao(): PracticeDao
+    abstract fun progressDao(): ProgressDao
 }

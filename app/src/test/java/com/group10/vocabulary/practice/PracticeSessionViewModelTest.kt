@@ -270,6 +270,32 @@ class PracticeSessionViewModelTest {
         assertEquals(PracticeSessionUiState.Exited, vm.uiState.value)
     }
 
+    @Test
+    fun attachPrestartedDailyReviewActivatesSessionOnceAndCompletesToSummary() = runBlocking {
+        val gateway = FakePracticeGateway()
+        val vm = PracticeSessionViewModel(gateway, CoroutineScope(SupervisorJob() + Dispatchers.Unconfined))
+        val prestarted = gateway.startDailyReviewSession(listOf(1001L, 1002L)).getOrThrow()
+        val other = gateway.startDailyReviewSession(listOf(1003L)).getOrThrow()
+
+        vm.attachPrestartedDailyReview(prestarted)
+        assertEquals(prestarted, (vm.uiState.value as PracticeSessionUiState.Active).session)
+
+        // Subsequent attach while already active must be ignored.
+        vm.attachPrestartedDailyReview(other)
+        assertEquals(prestarted, (vm.uiState.value as PracticeSessionUiState.Active).session)
+
+        vm.revealCard()
+        vm.gradeCard(SelfAssessment.REMEMBERED)
+        vm.revealCard()
+        vm.gradeCard(SelfAssessment.FORGOT)
+
+        val summary = vm.uiState.value as PracticeSessionUiState.Summary
+        assertEquals(PracticeType.DAILY_REVIEW, summary.practiceType)
+        assertEquals(1, summary.correctAnswers)
+        assertEquals(2, summary.totalQuestions)
+        assertEquals(50, summary.scorePercentage)
+    }
+
     private class FakePracticeGateway : PracticeSessionGateway {
         var nextQuizStartResult: StartQuizResult? = null
         var failNextRecord: Boolean = false

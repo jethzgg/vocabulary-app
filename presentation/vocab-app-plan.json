@@ -1,0 +1,435 @@
+{
+  "templateSha256": "43fb9f556f6cdf9d354ad48c2e0519807593e570a6858881d2b3504d70e71d1b",
+  "requiredFonts": [
+    "Lato",
+    "Calibri",
+    "Calibri Light"
+  ],
+  "contentStyle": {
+    "font": "Lato",
+    "red": 192,
+    "black": 0
+  },
+  "slides": [
+    {
+      "source": 3,
+      "replacements": [
+        {
+          "id": 11,
+          "paragraph": 1,
+          "old": "PRESENTATION TITLE",
+          "text": "VOCABULARY APP"
+        },
+        {
+          "id": 12,
+          "paragraph": 1,
+          "old": "SUBTITLE. SUBTITLE. SUBTITLE.",
+          "text": "IT4785E · Mobile Programming · Group 10"
+        },
+        {
+          "id": 12,
+          "paragraph": 2,
+          "old": "SUBTITLE. SUBTITLE.",
+          "text": "Nguyễn Phúc Minh · Vũ Duy Quang\rLê Nguyễn Thành",
+          "height": 110
+        }
+      ],
+      "notes": "0:00–0:45. Good morning/afternoon everyone. Today Group 10 presents our IT4785E Mobile Programming project: an offline-first English-Vietnamese Vocabulary Learning App in Kotlin. Team split on GitHub: Minh (M1 Core, Dictionary, Navigation), Quang (M2/M5 Lists, Review Queue, Demo Clock, Verification & UI Theme), Thành (M3/M4 Practice Engine, Leitner atomic writes, Home Progress)."
+    },
+    {
+      "source": 4,
+      "titleId": 3,
+      "title": "Problem Statement & Offline Scope",
+      "notes": "0:45–1:30. Explain the learner pain point (looking up words and forgetting them) and how we adapted our earlier 17-table Database Lab web design into a clean 11-table offline Android Room app with 60 bundled bilingual words across 6 topics, requiring zero network access during class demo.",
+      "text": [
+        {
+          "name": "Problem heading",
+          "text": "1. Active Recall Without Internet",
+          "x": 30,
+          "y": 82,
+          "w": 660,
+          "h": 34,
+          "size": 25,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Problem body",
+          "text": "Students look up words and forget them quickly.\n100% offline flow: Lookup → Save → Practice → Leitner Review → Track.",
+          "x": 28,
+          "y": 118,
+          "w": 670,
+          "h": 72,
+          "size": 20,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Migration heading",
+          "text": "2. From Database Lab Web to Android Mobile",
+          "x": 28,
+          "y": 204,
+          "w": 670,
+          "h": 34,
+          "size": 25,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Migration body",
+          "text": "Simplified 17 PostgreSQL web tables into 11 Room SQLite entities with a single local learner profile (no backend, auth, or subscriptions).",
+          "x": 28,
+          "y": 240,
+          "w": 670,
+          "h": 72,
+          "size": 20,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Seed heading",
+          "text": "3. Bundled Bilingual Dictionary",
+          "x": 28,
+          "y": 326,
+          "w": 670,
+          "h": 34,
+          "size": 25,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Seed body",
+          "text": "60 English–Vietnamese entries across 6 topics (Travel, Education, Work, Food, Health, Exam Vocabulary) seeded on first launch.",
+          "x": 28,
+          "y": 362,
+          "w": 670,
+          "h": 76,
+          "size": 20,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 5,
+      "titleId": 2,
+      "title": "Six Core Features (F1–F6)",
+      "notes": "1:30–2:30. Walk through the six core features split into two pillars: left column covers lookup, organization, and persistence (F1, F2, F6); right column covers active practice and Leitner spaced review (F3, F4, F5).",
+      "text": [
+        {
+          "name": "Left header",
+          "text": "Lookup, Lists & Progress",
+          "x": 28,
+          "y": 108,
+          "w": 322,
+          "h": 36,
+          "size": 24,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Left body",
+          "text": "F1 · Bilingual Dictionary\nEN→VI & accent-insensitive VI→EN search, 6 topics, IPA, examples, history.\n\nF2 · Personal Word Lists\nCreate/rename/delete lists, many-to-many membership, duplicate guard.\n\nF6 · Progress & Storage\nDue today, reviewed today, attempts, quiz scores persisted offline.",
+          "x": 28,
+          "y": 152,
+          "w": 322,
+          "h": 310,
+          "size": 19,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Right header",
+          "text": "Practice & Spaced Review",
+          "x": 370,
+          "y": 108,
+          "w": 322,
+          "h": 36,
+          "size": 24,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Right body",
+          "text": "F3 · Flashcards\nEnglish front, tap to reveal Vietnamese meaning + example, Remembered / Forgot.\n\nF4 · Quick Quizzes\n4-option MCQ with non-duplicate distractors; handles 1–2 word lists.\n\nF5 · Leitner Daily Review\n3 boxes (1, 3, 7 days), overdue queue, one shared schedule per word.",
+          "x": 370,
+          "y": 152,
+          "w": 322,
+          "h": 310,
+          "size": 19,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 6,
+      "titleId": 3,
+      "title": "Android Architecture & IT4785E Alignment",
+      "notes": "2:30–3:45. Explain Single-Activity MVVM + Unidirectional Data Flow. Point to the left tags mapping directly to IT4785E Chapters 5–10. Note that Jetpack Compose, StateFlow, and LazyColumn are Google's modern equivalents of XML, LiveData, and RecyclerView.",
+      "text": [
+        {
+          "name": "Architecture caption",
+          "text": "Compose UI  ↔  ViewModel (StateFlow)  ↔  Repositories  ↔  Room v3 & DataStore",
+          "x": 20,
+          "y": 428,
+          "w": 680,
+          "h": 40,
+          "size": 17,
+          "bold": true,
+          "red": false
+        }
+      ],
+      "images": [
+        {
+          "path": "assets/architecture_diagram.png",
+          "x": 20,
+          "y": 68,
+          "w": 680,
+          "h": 350,
+          "alt": "Android MVVM and Room v3 Architecture Diagram"
+        }
+      ]
+    },
+    {
+      "source": 7,
+      "titleId": 5,
+      "title": "Room Persistence & Atomic Consistency",
+      "notes": "3:45–4:45. Highlight Chapter 9 mastery: Room v3 with 11 entities, 5 DAOs, exported JSON schemas, tested migrations 1->2, 2->3, and 1->3. Explain atomic @Transaction updates and mid-session exit safety.",
+      "text": [
+        {
+          "name": "Schema header",
+          "text": "Room Database v3 (11 Entities)",
+          "x": 34,
+          "y": 108,
+          "w": 318,
+          "h": 36,
+          "size": 21,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Schema body",
+          "text": "Dictionary (6 tables)\nwords, meanings, examples, topics, meaning_topics, search_history\n\nLists & Leitner (3 tables)\nvocabulary_playlists, vocabulary_list_items, space_repetition\n\nPractice & Progress (2 tables)\npractice_sessions, practice_results\n\n5 DAOs · exportSchema = true\nTested migrations: 1→2, 2→3, 1→3",
+          "x": 34,
+          "y": 152,
+          "w": 318,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Integrity header",
+          "text": "Atomic Writes & Edge Cases",
+          "x": 370,
+          "y": 108,
+          "w": 320,
+          "h": 36,
+          "size": 21,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Integrity body",
+          "text": "Atomic @Transaction\nEach answer saves practice_results and updates space_repetition together.\n\nMid-Session Exit Safety\nAnswered items persist immediately; incomplete quizzes stay off Home scores.\n\nShared Schedule Rule\nRemoving a word from 1 of 2 lists keeps its Leitner box; removing from its last list deletes it.",
+          "x": 370,
+          "y": 152,
+          "w": 320,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 9,
+      "titleId": 2,
+      "title": "Leitner Spaced Repetition & Demo Clock",
+      "notes": "4:45–5:45. Walk through the 3-box Leitner intervals (1, 3, 7 days) using 'itinerary' as a concrete dated example, then explain how ClockProvider + DebugOffsetClockProvider lets us demonstrate due reviews offline without waiting a real day, while BuildConfig.DEBUG strips it from release builds.",
+      "text": [
+        {
+          "name": "Leitner header",
+          "text": "3-Box Leitner Rules (1 · 3 · 7d)",
+          "x": 38,
+          "y": 106,
+          "w": 316,
+          "h": 36,
+          "size": 22,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Leitner body",
+          "text": "Newly saved → Box 1 (due +1 day)\nBox 1 → Remembered: Box 2 (+3d)\nBox 2 → Remembered: Box 3 (+7d)\nBox 3 → Remembered: Box 3 (+7d)\nAny Box → Forgot: Box 1 (+1d)\n\nWorked Example: \"itinerary\"\nDay 0: Saved → Box 1 (due Day 1)\nDay 1: Remembered → Box 2 (Day 4)\nDay 4: Forgot → Box 1 (due Day 5)",
+          "x": 34,
+          "y": 150,
+          "w": 320,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Clock header",
+          "text": "Testable Offline Time",
+          "x": 370,
+          "y": 106,
+          "w": 322,
+          "h": 36,
+          "size": 22,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Clock body",
+          "text": "Injected ClockProvider\nSingle source of truth for effective local date across due counts, history, and reviews.\n\nDebug Demo Clock\n+1 day, +7 days, and Reset controls persisted in DataStore for live demo.\n\nRelease Safety\nGated by BuildConfig.DEBUG so Demo Clock never ships to production.",
+          "x": 370,
+          "y": 150,
+          "w": 326,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 6,
+      "titleId": 3,
+      "title": "UI Design System: Neo-Brutalist Mint Pastel",
+      "notes": "5:45–6:25. Show actual rendered emulator screenshots. Point out the reusable Theme.kt and BrutalComponents.kt primitives: mint canvas, 2dp black borders, hard offset shadows, alternating pastel word cards, Coral Orange primary CTA, Indigo secondary CTA, and floating pill navigation bar.",
+      "text": [
+        {
+          "name": "UI caption",
+          "text": "Reusable Compose primitives (Theme.kt & BrutalComponents.kt) · High contrast · Zero regressions",
+          "x": 20,
+          "y": 428,
+          "w": 680,
+          "h": 40,
+          "size": 15,
+          "bold": true,
+          "red": false
+        }
+      ],
+      "images": [
+        {
+          "path": "assets/ui_showcase.png",
+          "x": 20,
+          "y": 68,
+          "w": 680,
+          "h": 350,
+          "alt": "Neo-Brutalist Mint Pastel UI Screenshots on Android Emulator"
+        }
+      ]
+    },
+    {
+      "source": 10,
+      "titleId": 3,
+      "title": "Live Demo Walkthrough (3–4 Minutes)",
+      "notes": "6:25–10:15. Switch to the Android Emulator and run the live end-to-end flow with 'itinerary', 'accommodation', and 'boarding pass': (1) EN->VI 'itiner' & accent-insensitive VI->EN 'lich trinh', (2) Save to 'Travel' list + show duplicate check, (3) Run Flashcards & Quick Quiz, (4) Open Home -> Demo Clock +1 day -> Review Today, (5) Force-close in Recents and reopen to prove offline Room persistence.",
+      "text": [
+        {
+          "name": "Demo intro",
+          "text": "End-to-End Offline Journey Using \"itinerary\"",
+          "x": 28,
+          "y": 104,
+          "w": 664,
+          "h": 34,
+          "size": 24,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Demo steps",
+          "text": "1. Bilingual Lookup (F1)  —  Search \"itiner\" (EN→VI), \"lich trinh\" (VI→EN, no accents), and filter topic \"Travel\".\n\n2. Personal Lists (F2)  —  Create list \"Travel\", save \"itinerary\", verify duplicate protection, add 2 companion words.\n\n3. Active Practice (F3 & F4)  —  Flip Flashcards (Remembered / Forgot) and complete a 4-option Quick Quiz.\n\n4. Daily Review (F5)  —  Check Home metrics → tap Demo Clock (+1 day) → open Review Today queue & update Leitner boxes.\n\n5. Persistence Proof (F6)  —  Swipe-kill app in Recents and reopen; verify lists, history, scores, and due dates survive.",
+          "x": 28,
+          "y": 144,
+          "w": 664,
+          "h": 316,
+          "size": 18,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 11,
+      "titleId": 2,
+      "title": "Verification, Teamwork & Future Work",
+      "notes": "10:15–11:15. Present concrete QA numbers: 63 unit tests + 50 instrumentation tests (113 total) all passing on API 36, plus clean Release compilation. Highlight CLO4 GitHub workflow across all 3 members and outline realistic future work (WorkManager reminders, TTS, Retrofit cloud sync, Kotlin Multiplatform).",
+      "text": [
+        {
+          "name": "QA header",
+          "text": "Automated QA (113 Tests)",
+          "x": 34,
+          "y": 106,
+          "w": 318,
+          "h": 36,
+          "size": 21,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "QA body",
+          "text": "63 / 63 JVM Unit Tests\nLeitner rules, Vietnamese accent normalization, quiz distractors, clock rollover.\n\n50 / 50 Instrumentation Tests\nRoom migrations (1→2→3), full Compose UI journeys, DB failure recovery on API 36.\n\nBuild Verification\nassembleDebug & compileReleaseKotlin PASS.",
+          "x": 34,
+          "y": 150,
+          "w": 318,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        },
+        {
+          "name": "Team header",
+          "text": "Teamwork (CLO4) & Roadmap",
+          "x": 370,
+          "y": 106,
+          "w": 322,
+          "h": 36,
+          "size": 21,
+          "bold": true,
+          "red": true
+        },
+        {
+          "name": "Team body",
+          "text": "GitHub Milestone Workflow\nM1 Minh · M2 Quang · M3 Thành\nFeature branches, PR reviews, spec-driven tasks.\n\nFuture Extensions\n• Daily Reminder (WorkManager)\n• Text-to-Speech pronunciation\n• Cloud Sync & Error Reporting (Retrofit API)\n• Cross-platform domain (KMP / CLO3)",
+          "x": 370,
+          "y": 150,
+          "w": 322,
+          "h": 320,
+          "size": 17,
+          "bold": false,
+          "red": false
+        }
+      ]
+    },
+    {
+      "source": 13,
+      "replacements": [
+        {
+          "id": 3,
+          "paragraph": 1,
+          "old": "THANK YOU !",
+          "text": "THANK YOU !"
+        }
+      ],
+      "text": [
+        {
+          "name": "Closing subtitle",
+          "text": "IT4785E · Group 10\nQuestions & Discussion",
+          "x": 330,
+          "y": 316,
+          "w": 340,
+          "h": 76,
+          "size": 24,
+          "bold": false,
+          "red": false
+        }
+      ],
+      "notes": "11:15–11:30. Thank the lecturer and classmates, and open the floor for Q&A. Ready to answer questions on Compose vs XML, Offline-First vs Ch. 11 Network, atomic Room transactions, Leitner multi-list edge cases, and GitHub collaboration."
+    }
+  ]
+}
