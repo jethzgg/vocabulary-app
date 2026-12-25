@@ -2,16 +2,13 @@ package com.group10.vocabulary.review
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -21,6 +18,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.group10.vocabulary.BuildConfig
 import com.group10.vocabulary.time.DebugOffsetClockProvider
+import com.group10.vocabulary.ui.theme.BrutalButton
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalCardShape
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
 import java.time.LocalDate
 import kotlinx.coroutines.launch
 
@@ -41,23 +43,32 @@ fun DemoClockBanner(
     val effectiveDate = LocalDate.ofEpochDay(dayKey)
     val offsetLabel = if (offsetDays == 0) "Real date (+0d)" else "Simulated (+${offsetDays}d)"
 
-    Card(modifier = modifier.fillMaxWidth()) {
+    BrutalCard(
+        containerColor = BrutalPalette.Sky,
+        modifier = modifier.fillMaxWidth(),
+    ) {
         Row(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .padding(horizontal = 12.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text("Effective date: $effectiveDate", style = MaterialTheme.typography.titleSmall)
                 Text(
                     text = offsetLabel,
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = BrutalPalette.InkMuted,
                 )
             }
-            OutlinedButton(onClick = onOpenDialog) {
+            BrutalWrapButton(
+                onClick = onOpenDialog,
+                containerColor = BrutalPalette.White,
+                contentColor = BrutalPalette.Ink,
+                shadowOffset = 2.dp,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+            ) {
                 Text("Demo Clock")
             }
         }
@@ -82,7 +93,9 @@ fun DemoClockDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Demo Clock") },
+        containerColor = BrutalPalette.White,
+        shape = BrutalCardShape,
+        title = { Text("Demo Clock", style = MaterialTheme.typography.titleLarge) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
@@ -92,27 +105,33 @@ fun DemoClockDialog(
                 Text(
                     text = "Advance the simulated day to test Leitner due queues offline. Reset clock returns to the real date without deleting saved lists, schedules, or history.",
                     style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = BrutalPalette.InkMuted,
                 )
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Button(
+                    BrutalButton(
                         onClick = { scope.launch { clock.advanceDays(1L) } },
+                        containerColor = BrutalPalette.Orange,
+                        contentColor = BrutalPalette.Ink,
                         modifier = Modifier.weight(1f),
                     ) {
                         Text("+1 day")
                     }
-                    Button(
+                    BrutalButton(
                         onClick = { scope.launch { clock.advanceDays(7L) } },
+                        containerColor = BrutalPalette.Indigo,
+                        contentColor = BrutalPalette.White,
                         modifier = Modifier.weight(1f),
                     ) {
                         Text("+7 days")
                     }
                 }
-                OutlinedButton(
+                BrutalButton(
                     onClick = { scope.launch { clock.resetOffset() } },
+                    containerColor = BrutalPalette.Cream,
+                    contentColor = BrutalPalette.Ink,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
                     Text("Reset clock")
@@ -120,7 +139,12 @@ fun DemoClockDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = onDismiss) {
+            BrutalWrapButton(
+                onClick = onDismiss,
+                containerColor = BrutalPalette.White,
+                contentColor = BrutalPalette.Ink,
+                shadowOffset = 2.dp,
+            ) {
                 Text("Done")
             }
         },

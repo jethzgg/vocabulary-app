@@ -10,6 +10,7 @@ import com.group10.vocabulary.lists.MIGRATION_1_2
 import com.group10.vocabulary.lists.WordListRepository
 import com.group10.vocabulary.practice.MIGRATION_2_3
 import com.group10.vocabulary.practice.PracticeRepository
+import com.group10.vocabulary.progress.ProgressRepository
 import com.group10.vocabulary.review.ReviewRepository
 import com.group10.vocabulary.time.ClockProvider
 import com.group10.vocabulary.time.DebugOffsetClockProvider
@@ -37,6 +38,7 @@ class AppContainer(context: Context) {
     val wordLists = WordListRepository(database, clock)
     val review = ReviewRepository(database, clock)
     val practice = PracticeRepository(database, dictionary, clock)
+    val progress = ProgressRepository(database, clock)
     val dictionaryInitializer = DictionarySeedImporter(
         database,
         SeedSource {

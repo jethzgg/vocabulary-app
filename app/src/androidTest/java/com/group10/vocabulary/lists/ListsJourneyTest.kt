@@ -9,6 +9,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -41,7 +42,7 @@ class ListsJourneyTest {
     @Test
     fun createDuplicateValidationSaveFromWordDetailAndDeleteJourney() {
         // 1. Open My Lists tab -> empty state
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Create List")
         compose.onNodeWithText("Create List").assertIsDisplayed().performClick()
 
@@ -101,7 +102,7 @@ class ListsJourneyTest {
         compose.onNodeWithText("Clear history").performClick()
         waitForText("No recent searches yet")
 
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Exam Vocabulary")
         compose.onNodeWithText("Exam Vocabulary").performClick()
         waitForText("itinerary")
@@ -121,7 +122,7 @@ class ListsJourneyTest {
         compose.onAllNodesWithText("itinerary").assertCountEquals(0)
 
         // 9. Return to My Lists and delete Exam Vocabulary via confirmation dialog
-        compose.onNodeWithText("My Lists").performClick()
+        compose.onNodeWithTag("tab_lists").performClick()
         waitForText("Exam Vocabulary")
         compose.onNodeWithContentDescription("Delete Exam Vocabulary").performClick()
         waitForText("Delete \"Exam Vocabulary\"?")

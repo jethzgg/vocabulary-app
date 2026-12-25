@@ -12,6 +12,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -98,7 +99,7 @@ class DictionaryRecoveryTest {
             compose.onNodeWithText("itinerary").performScrollTo().performClick()
             compose.onAllNodesWithText("Word Detail").assertCountEquals(0)
             compose.onNodeWithText("itinerary").performClick()
-            compose.onNodeWithText("Home").assertIsNotEnabled().performTouchInput { click() }
+            compose.onNodeWithTag("tab_home").assertIsNotEnabled().performTouchInput { click() }
             compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
             compose.onAllNodesWithText("Word Detail").assertCountEquals(0)
             compose.onNode(hasText("Dictionary") and isSelected()).assertExists()

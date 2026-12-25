@@ -94,6 +94,13 @@ class PracticeSessionViewModel(
         _uiState.value = PracticeSessionUiState.Active(session)
     }
 
+    fun attachPrestartedDailyReview(session: ActivePracticeSession) {
+        if (_uiState.value !is PracticeSessionUiState.Idle) return
+        isExiting = false
+        lastLaunchRequest = LaunchRequest.DailyReview(session.items.map { it.wordId })
+        _uiState.value = PracticeSessionUiState.Active(session)
+    }
+
     fun practiceAgain() {
         val request = lastLaunchRequest ?: return
         val nextRequest = when (request) {

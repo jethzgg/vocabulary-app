@@ -1,0 +1,1080 @@
+﻿[
+    {
+        "shapes":  [
+                       {
+                           "id":  10,
+                           "name":  "Picture 3",
+                           "type":  13,
+                           "left":  32.52063,
+                           "top":  31.3715744,
+                           "width":  160.411423,
+                           "height":  48.15701,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  11,
+                           "name":  "Title 6",
+                           "type":  17,
+                           "left":  32.52063,
+                           "top":  190.68,
+                           "width":  578.1482,
+                           "height":  66.8340149,
+                           "text":  "VOCABULARY APP",
+                           "font":  "Lato",
+                           "size":  54,
+                           "boundWidth":  495.75,
+                           "boundHeight":  58.32
+                       },
+                       {
+                           "id":  12,
+                           "name":  "Title 6",
+                           "type":  17,
+                           "left":  32.52063,
+                           "top":  280.915039,
+                           "width":  578.1482,
+                           "height":  110,
+                           "text":  "IT4785E · Mobile Programming · Group 10\rNguyễn Phúc Minh · Vũ Duy Quang\rLê Nguyễn Thành",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  530.5,
+                           "boundHeight":  90.72
+                       }
+                   ],
+        "layout":  "1_Title and Content",
+        "index":  1
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "2",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Problem Statement \u0026 Offline Scope",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  452.75,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  66.23992,
+                           "width":  683,
+                           "height":  417.59,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Problem heading",
+                           "type":  17,
+                           "left":  30,
+                           "top":  82,
+                           "width":  660,
+                           "height":  34,
+                           "text":  "1. Active Recall Without Internet",
+                           "font":  "Lato",
+                           "size":  25,
+                           "boundWidth":  373.5,
+                           "boundHeight":  30
+                       },
+                       {
+                           "id":  6,
+                           "name":  "Problem body",
+                           "type":  17,
+                           "left":  28,
+                           "top":  118,
+                           "width":  670,
+                           "height":  72,
+                           "text":  "Students look up words and forget them quickly.\r100% offline flow: Lookup → Save → Practice → Leitner Review → Track.",
+                           "font":  "Lato",
+                           "size":  20,
+                           "boundWidth":  655,
+                           "boundHeight":  48
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Migration heading",
+                           "type":  17,
+                           "left":  28,
+                           "top":  204,
+                           "width":  670,
+                           "height":  34,
+                           "text":  "2. From Database Lab Web to Android Mobile",
+                           "font":  "Lato",
+                           "size":  25,
+                           "boundWidth":  519.375061,
+                           "boundHeight":  30
+                       },
+                       {
+                           "id":  8,
+                           "name":  "Migration body",
+                           "type":  17,
+                           "left":  28,
+                           "top":  240,
+                           "width":  670,
+                           "height":  72,
+                           "text":  "Simplified 17 PostgreSQL web tables into 11 Room SQLite entities with a single local learner profile (no backend, auth, or subscriptions).",
+                           "font":  "Lato",
+                           "size":  20,
+                           "boundWidth":  647.375061,
+                           "boundHeight":  48
+                       },
+                       {
+                           "id":  9,
+                           "name":  "Seed heading",
+                           "type":  17,
+                           "left":  28,
+                           "top":  326,
+                           "width":  670,
+                           "height":  34,
+                           "text":  "3. Bundled Bilingual Dictionary",
+                           "font":  "Lato",
+                           "size":  25,
+                           "boundWidth":  350.75,
+                           "boundHeight":  30
+                       },
+                       {
+                           "id":  10,
+                           "name":  "Seed body",
+                           "type":  17,
+                           "left":  28,
+                           "top":  362,
+                           "width":  670,
+                           "height":  76,
+                           "text":  "60 English–Vietnamese entries across 6 topics (Travel, Education, Work, Food, Health, Exam Vocabulary) seeded on first launch.",
+                           "font":  "Lato",
+                           "size":  20,
+                           "boundWidth":  636.625061,
+                           "boundHeight":  48
+                       }
+                   ],
+        "layout":  "1_Section Header",
+        "index":  2
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  511.250244,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "3",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  20.0040951,
+                           "top":  8.861653,
+                           "width":  679.9918,
+                           "height":  34.3384247,
+                           "text":  "Six Core Features (F1–F6)",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  329,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Chart Placeholder 2",
+                           "type":  14,
+                           "left":  19.5000782,
+                           "top":  110.769211,
+                           "width":  340.5,
+                           "height":  366.605835,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Picture Placeholder 3",
+                           "type":  14,
+                           "left":  366.997559,
+                           "top":  110.769211,
+                           "width":  321.562531,
+                           "height":  366.624969,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  6,
+                           "name":  "Left header",
+                           "type":  17,
+                           "left":  28,
+                           "top":  108,
+                           "width":  322,
+                           "height":  36,
+                           "text":  "Lookup, Lists \u0026 Progress",
+                           "font":  "Lato",
+                           "size":  24,
+                           "boundWidth":  268.125031,
+                           "boundHeight":  28.8
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Left body",
+                           "type":  17,
+                           "left":  28,
+                           "top":  152,
+                           "width":  322,
+                           "height":  310,
+                           "text":  "F1 · Bilingual Dictionary\rEN→VI \u0026 accent-insensitive VI→EN search, 6 topics, IPA, examples, history.\r\rF2 · Personal Word Lists\rCreate/rename/delete lists, many-to-many membership, duplicate guard.\r\rF6 · Progress \u0026 Storage\rDue today, reviewed today, attempts, quiz scores persisted offline.",
+                           "font":  "Lato",
+                           "size":  19,
+                           "boundWidth":  318.25,
+                           "boundHeight":  273.6
+                       },
+                       {
+                           "id":  8,
+                           "name":  "Right header",
+                           "type":  17,
+                           "left":  370,
+                           "top":  108,
+                           "width":  322,
+                           "height":  36,
+                           "text":  "Practice \u0026 Spaced Review",
+                           "font":  "Lato",
+                           "size":  24,
+                           "boundWidth":  284.125031,
+                           "boundHeight":  28.8
+                       },
+                       {
+                           "id":  9,
+                           "name":  "Right body",
+                           "type":  17,
+                           "left":  370,
+                           "top":  152,
+                           "width":  322,
+                           "height":  310,
+                           "text":  "F3 · Flashcards\rEnglish front, tap to reveal Vietnamese meaning + example, Remembered / Forgot.\r\rF4 · Quick Quizzes\r4-option MCQ with non-duplicate distractors; handles 1–2 word lists.\r\rF5 · Leitner Daily Review\r3 boxes (1, 3, 7 days), overdue queue, one shared schedule per word.",
+                           "font":  "Lato",
+                           "size":  19,
+                           "boundWidth":  318.5,
+                           "boundHeight":  273.6
+                       }
+                   ],
+        "layout":  "1_Two Content",
+        "index":  3
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "4",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Android Architecture \u0026 IT4785E Alignment",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  546.5,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  75.84,
+                           "width":  683,
+                           "height":  404.16,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Architecture caption",
+                           "type":  17,
+                           "left":  20,
+                           "top":  428,
+                           "width":  680,
+                           "height":  40,
+                           "text":  "Compose UI  ↔  ViewModel (StateFlow)  ↔  Repositories  ↔  Room v3 \u0026 DataStore",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  636.25,
+                           "boundHeight":  20.4
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Android MVVM and Room v3 Architecture Diagram",
+                           "type":  13,
+                           "left":  20,
+                           "top":  68,
+                           "width":  680,
+                           "height":  350,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Comparison",
+        "index":  4
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "5",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  41.64,
+                           "top":  112.07,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  360,
+                           "top":  112.07,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Title 4",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Room Persistence \u0026 Atomic Consistency",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  513.375061,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  6,
+                           "name":  "Schema header",
+                           "type":  17,
+                           "left":  34,
+                           "top":  108,
+                           "width":  318,
+                           "height":  36,
+                           "text":  "Room Database v3 (11 Entities)",
+                           "font":  "Lato",
+                           "size":  21,
+                           "boundWidth":  298.75,
+                           "boundHeight":  25.2
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Schema body",
+                           "type":  17,
+                           "left":  34,
+                           "top":  152,
+                           "width":  318,
+                           "height":  320,
+                           "text":  "Dictionary (6 tables)\rwords, meanings, examples, topics, meaning_topics, search_history\r\rLists \u0026 Leitner (3 tables)\rvocabulary_playlists, vocabulary_list_items, space_repetition\r\rPractice \u0026 Progress (2 tables)\rpractice_sessions, practice_results\r\r5 DAOs · exportSchema = true\rTested migrations: 1→2, 2→3, 1→3",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  295.5,
+                           "boundHeight":  265.2
+                       },
+                       {
+                           "id":  8,
+                           "name":  "Integrity header",
+                           "type":  17,
+                           "left":  370,
+                           "top":  108,
+                           "width":  320,
+                           "height":  36,
+                           "text":  "Atomic Writes \u0026 Edge Cases",
+                           "font":  "Lato",
+                           "size":  21,
+                           "boundWidth":  272.75,
+                           "boundHeight":  25.2
+                       },
+                       {
+                           "id":  9,
+                           "name":  "Integrity body",
+                           "type":  17,
+                           "left":  370,
+                           "top":  152,
+                           "width":  320,
+                           "height":  320,
+                           "text":  "Atomic @Transaction\rEach answer saves practice_results and updates space_repetition together.\r\rMid-Session Exit Safety\rAnswered items persist immediately; incomplete quizzes stay off Home scores.\r\rShared Schedule Rule\rRemoving a word from 1 of 2 lists keeps its Leitner box; removing from its last list deletes it.",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  313.75,
+                           "boundHeight":  244.8
+                       }
+                   ],
+        "layout":  "2_Two Content",
+        "index":  5
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Leitner Spaced Repetition \u0026 Demo Clock",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  515.625061,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  46.92,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  365.28,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "6",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  6,
+                           "name":  "Leitner header",
+                           "type":  17,
+                           "left":  38,
+                           "top":  106,
+                           "width":  316,
+                           "height":  36,
+                           "text":  "3-Box Leitner Rules (1 · 3 · 7d)",
+                           "font":  "Lato",
+                           "size":  22,
+                           "boundWidth":  300,
+                           "boundHeight":  26.4
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Leitner body",
+                           "type":  17,
+                           "left":  34,
+                           "top":  150,
+                           "width":  320,
+                           "height":  320,
+                           "text":  "Newly saved → Box 1 (due +1 day)\rBox 1 → Remembered: Box 2 (+3d)\rBox 2 → Remembered: Box 3 (+7d)\rBox 3 → Remembered: Box 3 (+7d)\rAny Box → Forgot: Box 1 (+1d)\r\rWorked Example: \"itinerary\"\rDay 0: Saved → Box 1 (due Day 1)\rDay 1: Remembered → Box 2 (Day 4)\rDay 4: Forgot → Box 1 (due Day 5)",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  284.125031,
+                           "boundHeight":  204
+                       },
+                       {
+                           "id":  8,
+                           "name":  "Clock header",
+                           "type":  17,
+                           "left":  370,
+                           "top":  106,
+                           "width":  322,
+                           "height":  36,
+                           "text":  "Testable Offline Time",
+                           "font":  "Lato",
+                           "size":  22,
+                           "boundWidth":  217.5,
+                           "boundHeight":  26.4
+                       },
+                       {
+                           "id":  9,
+                           "name":  "Clock body",
+                           "type":  17,
+                           "left":  370,
+                           "top":  150,
+                           "width":  326,
+                           "height":  320,
+                           "text":  "Injected ClockProvider\rSingle source of truth for effective local date across due counts, history, and reviews.\r\rDebug Demo Clock\r+1 day, +7 days, and Reset controls persisted in DataStore for live demo.\r\rRelease Safety\rGated by BuildConfig.DEBUG so Demo Clock never ships to production.",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  300.625031,
+                           "boundHeight":  244.8
+                       }
+                   ],
+        "layout":  "2_Blank",
+        "index":  6
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "7",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "UI Design System: Neo-Brutalist Mint Pastel",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  559.5,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  75.84,
+                           "width":  683,
+                           "height":  404.16,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "UI caption",
+                           "type":  17,
+                           "left":  20,
+                           "top":  428,
+                           "width":  680,
+                           "height":  40,
+                           "text":  "Reusable Compose primitives (Theme.kt \u0026 BrutalComponents.kt) · High contrast · Zero regressions",
+                           "font":  "Lato",
+                           "size":  15,
+                           "boundWidth":  662,
+                           "boundHeight":  18
+                       },
+                       {
+                           "id":  7,
+                           "name":  "Neo-Brutalist Mint Pastel UI Screenshots on Android Emulator",
+                           "type":  13,
+                           "left":  20,
+                           "top":  68,
+                           "width":  680,
+                           "height":  350,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       }
+                   ],
+        "layout":  "1_Comparison",
+        "index":  7
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "8",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 2",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Live Demo Walkthrough (3–4 Minutes)",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  492.375031,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Text Placeholder 3",
+                           "type":  14,
+                           "left":  18.5,
+                           "top":  96.65748,
+                           "width":  683,
+                           "height":  383.342438,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Demo intro",
+                           "type":  17,
+                           "left":  28,
+                           "top":  104,
+                           "width":  664,
+                           "height":  34,
+                           "text":  "End-to-End Offline Journey Using \"itinerary\"",
+                           "font":  "Lato",
+                           "size":  24,
+                           "boundWidth":  482.25,
+                           "boundHeight":  28.8
+                       },
+                       {
+                           "id":  6,
+                           "name":  "Demo steps",
+                           "type":  17,
+                           "left":  28,
+                           "top":  144,
+                           "width":  664,
+                           "height":  316,
+                           "text":  "1. Bilingual Lookup (F1)  —  Search \"itiner\" (EN→VI), \"lich trinh\" (VI→EN, no accents), and filter topic \"Travel\".\r\r2. Personal Lists (F2)  —  Create list \"Travel\", save \"itinerary\", verify duplicate protection, add 2 companion words.\r\r3. Active Practice (F3 \u0026 F4)  —  Flip Flashcards (Remembered / Forgot) and complete a 4-option Quick Quiz.\r\r4. Daily Review (F5)  —  Check Home metrics → tap Demo Clock (+1 day) → open Review Today queue \u0026 update Leitner boxes.\r\r5. Persistence Proof (F6)  —  Swipe-kill app in Recents and reopen; verify lists, history, scores, and due dates survive.",
+                           "font":  "Lato",
+                           "size":  18,
+                           "boundWidth":  649.375061,
+                           "boundHeight":  302.4
+                       }
+                   ],
+        "layout":  "2_Comparison",
+        "index":  8
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Title 1",
+                           "type":  14,
+                           "left":  18.51,
+                           "top":  6.19,
+                           "width":  682.98,
+                           "height":  35.57,
+                           "text":  "Verification, Teamwork \u0026 Future Work",
+                           "font":  "Lato",
+                           "size":  28,
+                           "boundWidth":  494.75,
+                           "boundHeight":  30.24
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Content Placeholder 2",
+                           "type":  14,
+                           "left":  46.92,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Content Placeholder 3",
+                           "type":  14,
+                           "left":  365.28,
+                           "top":  120.71,
+                           "width":  306,
+                           "height":  342.625031,
+                           "text":  {
+
+                                    },
+                           "font":  {
+
+                                    },
+                           "size":  {
+
+                                    },
+                           "boundWidth":  {
+
+                                          },
+                           "boundHeight":  {
+
+                                           }
+                       },
+                       {
+                           "id":  5,
+                           "name":  "Slide Number Placeholder 4",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "9",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  9.875039,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  6,
+                           "name":  "QA header",
+                           "type":  17,
+                           "left":  34,
+                           "top":  106,
+                           "width":  318,
+                           "height":  36,
+                           "text":  "Automated QA (113 Tests)",
+                           "font":  "Lato",
+                           "size":  21,
+                           "boundWidth":  255.625046,
+                           "boundHeight":  25.2
+                       },
+                       {
+                           "id":  7,
+                           "name":  "QA body",
+                           "type":  17,
+                           "left":  34,
+                           "top":  150,
+                           "width":  318,
+                           "height":  320,
+                           "text":  "63 / 63 JVM Unit Tests\rLeitner rules, Vietnamese accent normalization, quiz distractors, clock rollover.\r\r50 / 50 Instrumentation Tests\rRoom migrations (1→2→3), full Compose UI journeys, DB failure recovery on API 36.\r\rBuild Verification\rassembleDebug \u0026 compileReleaseKotlin PASS.",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  314.75,
+                           "boundHeight":  265.2
+                       },
+                       {
+                           "id":  8,
+                           "name":  "Team header",
+                           "type":  17,
+                           "left":  370,
+                           "top":  106,
+                           "width":  322,
+                           "height":  36,
+                           "text":  "Teamwork (CLO4) \u0026 Roadmap",
+                           "font":  "Lato",
+                           "size":  21,
+                           "boundWidth":  289.625031,
+                           "boundHeight":  25.2
+                       },
+                       {
+                           "id":  9,
+                           "name":  "Team body",
+                           "type":  17,
+                           "left":  370,
+                           "top":  150,
+                           "width":  322,
+                           "height":  320,
+                           "text":  "GitHub Milestone Workflow\rM1 Minh · M2 Quang · M3 Thành\rFeature branches, PR reviews, spec-driven tasks.\r\rFuture Extensions\r• Daily Reminder (WorkManager)\r• Text-to-Speech pronunciation\r• Cloud Sync \u0026 Error Reporting (Retrofit API)\r• Cross-platform domain (KMP / CLO3)",
+                           "font":  "Lato",
+                           "size":  17,
+                           "boundWidth":  321.625031,
+                           "boundHeight":  224.4
+                       }
+                   ],
+        "layout":  "3_Blank",
+        "index":  9
+    },
+    {
+        "shapes":  [
+                       {
+                           "id":  2,
+                           "name":  "Slide Number Placeholder 1",
+                           "type":  14,
+                           "left":  540.738831,
+                           "top":  517.490234,
+                           "width":  162,
+                           "height":  28.75,
+                           "text":  "10",
+                           "font":  "Lato",
+                           "size":  12,
+                           "boundWidth":  16.87504,
+                           "boundHeight":  14.4
+                       },
+                       {
+                           "id":  3,
+                           "name":  "Title 10",
+                           "type":  17,
+                           "left":  329.22,
+                           "top":  237.952042,
+                           "width":  330.549225,
+                           "height":  64.0958252,
+                           "text":  "THANK YOU !",
+                           "font":  "Lato",
+                           "size":  48,
+                           "boundWidth":  322.875031,
+                           "boundHeight":  51.84
+                       },
+                       {
+                           "id":  4,
+                           "name":  "Closing subtitle",
+                           "type":  17,
+                           "left":  330,
+                           "top":  316,
+                           "width":  340,
+                           "height":  76,
+                           "text":  "IT4785E · Group 10\rQuestions \u0026 Discussion",
+                           "font":  "Lato",
+                           "size":  24,
+                           "boundWidth":  255.625046,
+                           "boundHeight":  57.6
+                       }
+                   ],
+        "layout":  "1_Content with Caption",
+        "index":  10
+    }
+]

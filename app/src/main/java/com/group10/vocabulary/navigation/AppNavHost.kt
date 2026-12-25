@@ -1,36 +1,48 @@
 package com.group10.vocabulary.navigation
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -58,14 +70,24 @@ import com.group10.vocabulary.practice.PracticeSessionScreen
 import com.group10.vocabulary.practice.PracticeSessionUiState
 import com.group10.vocabulary.practice.PracticeSessionViewModel
 import com.group10.vocabulary.practice.PracticeType
+import com.group10.vocabulary.progress.HomeScreen as ProgressHomeScreen
+import com.group10.vocabulary.progress.HomeViewModel
+import com.group10.vocabulary.progress.ProgressRepository
 import com.group10.vocabulary.review.DemoClockBanner
 import com.group10.vocabulary.review.DemoClockDialog
 import com.group10.vocabulary.review.ReviewRepository
 import com.group10.vocabulary.review.ReviewTodayScreen
 import com.group10.vocabulary.review.ReviewTodayViewModel
 import com.group10.vocabulary.time.DebugOffsetClockProvider
+import com.group10.vocabulary.ui.theme.BrutalBorderWidth
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
+import com.group10.vocabulary.ui.theme.brutalHardShadow
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
 
 private const val WORD_ID = "wordId"
 private const val HIGHLIGHT_IDS = "highlightMeaningIds"
@@ -89,6 +111,7 @@ fun AppNavHost(
     wordLists: WordListRepository? = null,
     review: ReviewRepository? = null,
     practice: PracticeRepository? = null,
+    progress: ProgressRepository? = null,
     debugClock: DebugOffsetClockProvider? = null,
 ) {
     val seedState by dictionary.seedState.collectAsStateWithLifecycle()
@@ -105,7 +128,7 @@ fun AppNavHost(
             if (!clockLoaded) {
                 StartupStatus()
             } else {
-                VocabularyNavigation(dictionary, wordLists, review, practice, debugClock)
+                VocabularyNavigation(dictionary, wordLists, review, practice, progress, debugClock)
             }
         }
     }
@@ -117,6 +140,7 @@ private fun VocabularyNavigation(
     wordLists: WordListRepository?,
     review: ReviewRepository?,
     practice: PracticeRepository?,
+    progress: ProgressRepository?,
     debugClock: DebugOffsetClockProvider?,
 ) {
     val navigation = rememberNavController()
@@ -124,12 +148,14 @@ private fun VocabularyNavigation(
     val currentRoute = entry?.destination?.route
     val wordOpen by dictionary.wordOpen.collectAsStateWithLifecycle()
     val messages = remember { SnackbarHostState() }
+    val scope = rememberCoroutineScope()
     LaunchedEffect(dictionary) {
         dictionary.message.filterNotNull().collectLatest { messages.showSnackbar(it) }
     }
 
     fun openTab(tab: Tab) {
         if (dictionary.wordOpen.value != DictionaryWordOpen.Idle) return
+        if (navigation.currentDestination?.route == tab.route) return
         navigation.navigate(tab.route) {
             popUpTo(navigation.graph.findStartDestination().id) { saveState = true }
             launchSingleTop = true
@@ -138,6 +164,7 @@ private fun VocabularyNavigation(
     }
 
     Scaffold(
+        containerColor = BrutalPalette.MintCanvas,
         snackbarHost = { SnackbarHost(messages) },
         bottomBar = {
             if (Tab.entries.any { it.route == currentRoute }) {
@@ -147,13 +174,26 @@ private fun VocabularyNavigation(
     ) { padding ->
         NavHost(navigation, Tab.HOME.route, Modifier.padding(padding)) {
             composable(Tab.HOME.route) {
-                val dueSummaryFlow = remember(review) { review?.observeDueSummary() }
-                val dueCount = dueSummaryFlow?.collectAsStateWithLifecycle(initialValue = null)?.value?.totalDueCount ?: 0
-                HomeScreen(
-                    dueCount = dueCount,
-                    openDictionary = { openTab(Tab.DICTIONARY) },
-                    debugClock = debugClock,
-                )
+                if (progress != null) {
+                    val homeViewModel: HomeViewModel = viewModel(
+                        factory = HomeViewModel.factory(progress),
+                    )
+                    ProgressHomeScreen(
+                        viewModel = homeViewModel,
+                        onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                        onOpenLists = { openTab(Tab.LISTS) },
+                        onOpenReview = { openTab(Tab.REVIEW) },
+                        debugClock = debugClock,
+                    )
+                } else {
+                    val dueSummaryFlow = remember(review) { review?.observeDueSummary() }
+                    val dueCount = dueSummaryFlow?.collectAsStateWithLifecycle(initialValue = null)?.value?.totalDueCount ?: 0
+                    FallbackHomeScreen(
+                        dueCount = dueCount,
+                        openDictionary = { openTab(Tab.DICTIONARY) },
+                        debugClock = debugClock,
+                    )
+                }
             }
             composable(Tab.DICTIONARY.route) { DictionaryScreen(dictionary) }
             composable(Tab.LISTS.route) {
@@ -203,8 +243,10 @@ private fun VocabularyNavigation(
                         },
                         onQuizSessionStarted = practice?.let {
                             { targetListId, sessionId ->
-                                navigation.navigate(practiceQuizRoute(targetListId, sessionId)) {
-                                    launchSingleTop = true
+                                if (navigation.currentDestination?.route?.startsWith(LIST_DETAIL) == true) {
+                                    navigation.navigate(practiceQuizRoute(targetListId, sessionId)) {
+                                        launchSingleTop = true
+                                    }
                                 }
                             }
                         },
@@ -218,12 +260,39 @@ private fun VocabularyNavigation(
                     val reviewViewModel: ReviewTodayViewModel = viewModel(
                         factory = ReviewTodayViewModel.factory(review),
                     )
+                    var isLaunchingDailyReview by remember { mutableStateOf(false) }
                     ReviewTodayScreen(
                         viewModel = reviewViewModel,
                         onOpenWord = { wordId ->
                             navigation.navigate(wordDetailRoute(wordId, emptyList())) { launchSingleTop = true }
                         },
                         onOpenDictionary = { openTab(Tab.DICTIONARY) },
+                        onStartDailyReview = practice?.let { repo ->
+                            { dueWordIds ->
+                                if (!isLaunchingDailyReview && dueWordIds.isNotEmpty()) {
+                                    isLaunchingDailyReview = true
+                                    scope.launch(Dispatchers.Main.immediate) {
+                                        try {
+                                            repo.startDailyReviewSession(dueWordIds)
+                                                .onSuccess { session ->
+                                                    if (navigation.currentDestination?.route == Tab.REVIEW.route) {
+                                                        navigation.navigate(practiceDailyReviewRoute(session.sessionId)) {
+                                                            launchSingleTop = true
+                                                        }
+                                                    }
+                                                }
+                                                .onFailure { error ->
+                                                    messages.showSnackbar(
+                                                        error.message ?: "Could not start Daily Review.",
+                                                    )
+                                                }
+                                        } finally {
+                                            isLaunchingDailyReview = false
+                                        }
+                                    }
+                                }
+                            }
+                        },
                     )
                 }
             }
@@ -312,7 +381,19 @@ private fun VocabularyNavigation(
                                     }
                                 }
                                 PracticeType.DAILY_REVIEW -> {
-                                    practiceViewModel.startDailyReview(emptyList())
+                                    if (sessionId != null) {
+                                        val prestarted = practice.getActiveSession(sessionId)
+                                        if (prestarted != null) {
+                                            practiceViewModel.attachPrestartedDailyReview(prestarted)
+                                        } else if (navigation.currentDestination?.route?.startsWith(PRACTICE) == true) {
+                                            navigation.popBackStack()
+                                        }
+                                    } else if (review != null) {
+                                        val dueIds = review.snapshotDueWordIds()
+                                        practiceViewModel.startDailyReview(dueIds)
+                                    } else {
+                                        practiceViewModel.startDailyReview(emptyList())
+                                    }
                                 }
                             }
                         }
@@ -347,40 +428,106 @@ private fun VocabularyNavigation(
 
 @Composable
 private fun TabBar(currentRoute: String?, enabled: Boolean, openTab: (Tab) -> Unit) {
-    NavigationBar {
-        Tab.entries.forEach { tab ->
-            NavigationBarItem(
-                selected = currentRoute == tab.route,
-                enabled = enabled,
-                onClick = { openTab(tab) },
-                icon = { Icon(tab.icon, contentDescription = null) },
-                label = { Text(tab.label) },
-            )
-        }
-    }
-}
-
-@Composable
-private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) {
-    Scaffold { padding ->
-        Column(
-            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
-            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
-            horizontalAlignment = Alignment.CenterHorizontally,
+    val pillShape = RoundedCornerShape(28.dp)
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .navigationBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 6.dp),
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .brutalHardShadow(offsetX = 4.dp, offsetY = 4.dp, cornerRadius = 28.dp),
         ) {
-            if (message == null) {
-                CircularProgressIndicator()
-                Text("Loading dictionary")
-            } else {
-                Text(message, style = MaterialTheme.typography.titleMedium)
-                retry?.let { Button(onClick = it) { Text("Retry") } }
+            Surface(
+                shape = pillShape,
+                color = BrutalPalette.White,
+                border = BorderStroke(BrutalBorderWidth, BrutalPalette.Ink),
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 6.dp, vertical = 4.dp),
+                    horizontalArrangement = Arrangement.SpaceEvenly,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Tab.entries.forEach { tab ->
+                        val selected = currentRoute == tab.route
+                        val tint = when {
+                            !enabled -> BrutalPalette.DisabledContent
+                            selected -> BrutalPalette.Orange
+                            else -> BrutalPalette.Ink
+                        }
+                        Column(
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(2.dp),
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("tab_${tab.route}")
+                                .selectable(
+                                    selected = selected,
+                                    enabled = enabled,
+                                    role = Role.Tab,
+                                    onClick = { openTab(tab) },
+                                )
+                                .padding(vertical = 4.dp, horizontal = 2.dp),
+                        ) {
+                            Icon(
+                                imageVector = tab.icon,
+                                contentDescription = null,
+                                tint = tint,
+                                modifier = Modifier.size(22.dp),
+                            )
+                            Text(
+                                text = tab.label,
+                                color = tint,
+                                fontSize = 11.sp,
+                                fontWeight = if (selected) FontWeight.ExtraBold else FontWeight.Bold,
+                                maxLines = 1,
+                                softWrap = false,
+                                overflow = TextOverflow.Ellipsis,
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
 
 @Composable
-private fun HomeScreen(
+private fun StartupStatus(message: String? = null, retry: (() -> Unit)? = null) {
+    Scaffold(containerColor = BrutalPalette.MintCanvas) { padding ->
+        Column(
+            modifier = Modifier.fillMaxSize().padding(padding).padding(24.dp),
+            verticalArrangement = Arrangement.spacedBy(16.dp, Alignment.CenterVertically),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (message == null) {
+                CircularProgressIndicator(color = BrutalPalette.Ink)
+                Text("Loading dictionary", style = MaterialTheme.typography.titleMedium)
+            } else {
+                BrutalCard(containerColor = BrutalPalette.White) {
+                    Column(
+                        modifier = Modifier.padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                    ) {
+                        Text(message, style = MaterialTheme.typography.titleMedium)
+                        retry?.let {
+                            BrutalWrapButton(onClick = it) { Text("Retry") }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun FallbackHomeScreen(
     dueCount: Int,
     openDictionary: () -> Unit,
     debugClock: DebugOffsetClockProvider? = null,
@@ -390,15 +537,21 @@ private fun HomeScreen(
         modifier = Modifier.fillMaxSize().padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text("Home", style = MaterialTheme.typography.headlineMedium)
-        Text("$dueCount due · 0 reviewed", style = MaterialTheme.typography.bodyLarge)
+        Text("Home", style = MaterialTheme.typography.headlineLarge)
+        BrutalCard(containerColor = BrutalPalette.Cream) {
+            Text(
+                text = "$dueCount due · 0 reviewed",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.padding(16.dp),
+            )
+        }
         if (BuildConfig.DEBUG && debugClock != null) {
             DemoClockBanner(
                 clock = debugClock,
                 onOpenDialog = { showDemoClock = true },
             )
         }
-        Button(onClick = openDictionary) { Text("Open Dictionary") }
+        BrutalWrapButton(onClick = openDictionary) { Text("Open Dictionary") }
     }
     if (showDemoClock && BuildConfig.DEBUG && debugClock != null) {
         DemoClockDialog(
@@ -412,10 +565,12 @@ private fun HomeScreen(
 private fun PlaceholderScreen(title: String, body: String) {
     Column(
         modifier = Modifier.fillMaxSize().padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Text(title, style = MaterialTheme.typography.headlineMedium)
-        Text(body, style = MaterialTheme.typography.bodyLarge)
+        BrutalCard(containerColor = BrutalPalette.White) {
+            Text(body, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.padding(16.dp))
+        }
     }
 }
 
@@ -430,3 +585,6 @@ private fun practiceFlashcardRoute(listId: Long): String =
 
 private fun practiceQuizRoute(listId: Long, sessionId: Long): String =
     "$PRACTICE/${PracticeType.QUIZ.name}?$LIST_ID=$listId&$SESSION_ID=$sessionId"
+
+private fun practiceDailyReviewRoute(sessionId: Long): String =
+    "$PRACTICE/${PracticeType.DAILY_REVIEW.name}?$SESSION_ID=$sessionId"

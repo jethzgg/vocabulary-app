@@ -162,6 +162,16 @@ class DictionaryDatabaseTest {
         assertNotNull(repository.getWordDetail(1001L).first())
     }
 
+    @Test
+    fun recordWordOpenedUsesInjectedClock() = runBlocking {
+        val fixedRepository = DictionaryRepository(database, nowMillis = { 123_456L })
+        seed()
+        fixedRepository.recordWordOpened(1001L, SearchDirection.EN_TO_VI, null)
+
+        // Fails if recordWordOpened falls back to System.currentTimeMillis instead of ClockProvider.
+        assertEquals(123_456L, fixedRepository.observeRecentSearches().first().single().searchedAt)
+    }
+
     private suspend fun seed() {
         val initializer = DictionarySeedImporter(database, SeedSource { validJson })
         initializer.ensureLoaded()

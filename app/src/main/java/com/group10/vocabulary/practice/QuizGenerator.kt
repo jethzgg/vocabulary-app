@@ -4,12 +4,10 @@ import com.group10.vocabulary.dictionary.DictionaryRepository
 import com.group10.vocabulary.dictionary.PrimaryMeaningCandidate
 import com.group10.vocabulary.dictionary.QuizWordSeed
 import kotlin.random.Random
-import kotlinx.coroutines.flow.first
 
 interface QuizDictionaryDataSource {
     suspend fun getQuizWordData(wordIds: List<Long>): List<QuizWordSeed>
     suspend fun getAllPrimaryMeanings(): List<PrimaryMeaningCandidate>
-    suspend fun getWordIpa(wordId: Long): String
 }
 
 class DictionaryRepositoryQuizDataSource(
@@ -20,9 +18,6 @@ class DictionaryRepositoryQuizDataSource(
 
     override suspend fun getAllPrimaryMeanings(): List<PrimaryMeaningCandidate> =
         repository.getAllPrimaryMeanings()
-
-    override suspend fun getWordIpa(wordId: Long): String =
-        repository.getWordDetail(wordId).first()?.ipa.orEmpty()
 }
 
 /**
@@ -69,7 +64,7 @@ class QuizGenerator {
             questions += QuizQuestionSnapshot(
                 wordId = target.wordId,
                 headword = target.headword,
-                ipa = dataSource.getWordIpa(target.wordId),
+                ipa = target.ipa,
                 correctOptionText = target.primaryGlossVi,
                 options = options,
             )

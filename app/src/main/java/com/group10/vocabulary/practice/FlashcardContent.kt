@@ -10,19 +10,19 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.group10.vocabulary.ui.theme.BrutalBadge
+import com.group10.vocabulary.ui.theme.BrutalButton
+import com.group10.vocabulary.ui.theme.BrutalCard
+import com.group10.vocabulary.ui.theme.BrutalPalette
+import com.group10.vocabulary.ui.theme.BrutalWrapButton
 
 @Composable
 fun FlashcardContent(
@@ -44,18 +44,15 @@ fun FlashcardContent(
             .padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp),
     ) {
-        Text(
-            text = "Card ${currentIndex + 1} of $totalQuestions",
-            style = MaterialTheme.typography.labelLarge,
-        )
+        BrutalBadge(text = "Card ${currentIndex + 1} of $totalQuestions")
 
-        Card(
+        BrutalCard(
             onClick = { if (!isRevealed && !isSubmitting) onReveal() },
             enabled = !isRevealed && !isSubmitting,
+            containerColor = if (isRevealed) BrutalPalette.Cream else BrutalPalette.White,
+            disabledContainerColor = BrutalPalette.Cream,
+            disabledContentColor = BrutalPalette.Ink,
             modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant,
-            ),
         ) {
             Column(
                 modifier = Modifier.padding(20.dp),
@@ -63,13 +60,14 @@ fun FlashcardContent(
             ) {
                 Text(
                     text = card.headword,
-                    style = MaterialTheme.typography.headlineMedium,
+                    style = MaterialTheme.typography.headlineLarge,
                     modifier = Modifier.semantics { heading() },
                 )
                 if (card.ipa.isNotBlank()) {
                     Text(
                         text = card.ipa,
                         style = MaterialTheme.typography.bodyLarge,
+                        color = BrutalPalette.InkMuted,
                     )
                 }
 
@@ -77,19 +75,22 @@ fun FlashcardContent(
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
                         text = "Tap card to reveal meaning",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.primary,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = BrutalPalette.Indigo,
                     )
                 } else {
-                    HorizontalDivider()
-                    Text(
-                        text = card.primaryGlossVi,
-                        style = MaterialTheme.typography.titleLarge,
-                    )
-                    Text(
-                        text = card.partOfSpeech,
-                        style = MaterialTheme.typography.labelLarge,
-                    )
+                    HorizontalDivider(thickness = 1.5.dp, color = BrutalPalette.Ink)
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                    ) {
+                        Text(
+                            text = card.primaryGlossVi,
+                            style = MaterialTheme.typography.titleLarge,
+                            modifier = Modifier.weight(1f).padding(end = 8.dp),
+                        )
+                        BrutalBadge(text = card.partOfSpeech)
+                    }
                     Text(
                         text = card.exampleSentenceEn,
                         style = MaterialTheme.typography.bodyMedium,
@@ -98,6 +99,7 @@ fun FlashcardContent(
                         Text(
                             text = translation,
                             style = MaterialTheme.typography.bodySmall,
+                            color = BrutalPalette.InkMuted,
                         )
                     }
                 }
@@ -105,14 +107,25 @@ fun FlashcardContent(
         }
 
         if (submitError != null) {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text(
-                    text = submitError,
-                    color = MaterialTheme.colorScheme.error,
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                TextButton(onClick = onRetry, enabled = !isSubmitting) {
-                    Text("Retry")
+            BrutalCard(containerColor = BrutalPalette.DangerContainer) {
+                Column(
+                    modifier = Modifier.padding(14.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Text(
+                        text = submitError,
+                        color = BrutalPalette.Danger,
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    BrutalWrapButton(
+                        onClick = onRetry,
+                        enabled = !isSubmitting,
+                        containerColor = BrutalPalette.White,
+                        contentColor = BrutalPalette.Ink,
+                        shadowOffset = 2.dp,
+                    ) {
+                        Text("Retry")
+                    }
                 }
             }
         }
@@ -121,16 +134,20 @@ fun FlashcardContent(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            OutlinedButton(
+            BrutalButton(
                 onClick = { onGrade(SelfAssessment.FORGOT) },
                 enabled = isRevealed && !isSubmitting,
+                containerColor = BrutalPalette.Indigo,
+                contentColor = BrutalPalette.White,
                 modifier = Modifier.weight(1f),
             ) {
                 Text("Forgot")
             }
-            Button(
+            BrutalButton(
                 onClick = { onGrade(SelfAssessment.REMEMBERED) },
                 enabled = isRevealed && !isSubmitting,
+                containerColor = BrutalPalette.Orange,
+                contentColor = BrutalPalette.Ink,
                 modifier = Modifier.weight(1f),
             ) {
                 Text("Remembered")

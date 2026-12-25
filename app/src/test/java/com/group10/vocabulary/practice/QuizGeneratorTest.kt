@@ -271,7 +271,7 @@ class QuizGeneratorTest {
         private val byId = words.associateBy { it.seed.wordId }
 
         override suspend fun getQuizWordData(wordIds: List<Long>): List<QuizWordSeed> =
-            wordIds.distinct().mapNotNull { byId[it]?.seed }
+            wordIds.distinct().mapNotNull { id -> byId[id]?.let { it.seed.copy(ipa = it.ipa) } }
 
         override suspend fun getAllPrimaryMeanings(): List<PrimaryMeaningCandidate> =
             byId.values.map {
@@ -281,7 +281,5 @@ class QuizGeneratorTest {
                     topicIds = it.seed.primaryTopicIds,
                 )
             }
-
-        override suspend fun getWordIpa(wordId: Long): String = byId[wordId]?.ipa.orEmpty()
     }
 }
